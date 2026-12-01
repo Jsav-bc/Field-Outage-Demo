@@ -160,7 +160,6 @@ async function start() {
       const active = view === name;
       byId(`show-${name}`).setAttribute('aria-pressed', active);
       byId(`${name}-map`).hidden = !active;
-
     }
     byId('reference-panel').hidden = demo;
     if (demo) {
@@ -195,8 +194,8 @@ async function start() {
   byId('show-demo').addEventListener('click', () => showMap('demo'));
   byId('show-reference').addEventListener('click', () => showMap('reference'));
   window.addEventListener('resize', () => { if (view === 'demo') demoMap.show(); });
-  render();
   showMap('demo');
+  render();
 }
 
 start().catch(error => {
