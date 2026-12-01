@@ -31,7 +31,8 @@ function marker(point, asset, color) {
       className: `facility ${asset.type}`, iconSize: [20, 20],
       html: ''
     }),
-    pane: 'scenarioFacilities'
+    pane: 'scenarioFacilities',
+    bubblingMouseEvents: false
   }).on('add', event => {
     event.target.getElement().style.setProperty('--asset-color', color);
   });
@@ -46,7 +47,8 @@ function tooltip(layer, name) {
 export function createMap(network, { onAsset, onWell, onReference }) {
   const map = L.map('network-map', { scrollWheelZoom: false }).setView([47.75, -103.4], 9);
   for (const [name, zIndex] of Object.entries({
-    referenceLines: 390, scenarioLines: 415, wells: 435, direction: 440, scenarioFacilities: 560
+    referenceLines: 390, scenarioHit: 410, scenarioLines: 415,
+    wells: 435, direction: 440, scenarioFacilities: 560
   })) map.createPane(name).style.zIndex = zIndex;
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -73,8 +75,14 @@ export function createMap(network, { onAsset, onWell, onReference }) {
     const overlay = isTie ? 'ties' : isAssumed ? 'assumed' : 'routes';
     const color = isTie ? colors.tie : isAssumed ? colors.assumed : colors.trace;
     const points = asset.coordinates.map(location);
+    // Keep hit targets below the painted lines so a visible stroke wins where assets overlap.
+    const hitTarget = L.polyline(points, {
+      pane: 'scenarioHit', weight: 20, opacity: 0, bubblingMouseEvents: false
+    }).addTo(overlays[overlay]);
     const layer = L.polyline(points, { pane: 'scenarioLines', bubblingMouseEvents: false }).addTo(overlays[overlay]);
-    tooltip(layer, asset.name).on('click', () => onAsset(asset));
+    const activate = () => onAsset(asset);
+    tooltip(hitTarget, asset.name).on('click', activate);
+    tooltip(layer, asset.name).on('click', activate);
     assetLayers.set(asset.id, { layer, color, overlay, dashArray: isTie ? '3 5' : isAssumed ? '8 6' : null });
     for (const point of points) bounds.extend(point);
   }

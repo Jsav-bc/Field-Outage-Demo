@@ -2,7 +2,7 @@
 
 A static Leaflet proof of concept for McKenzie County, North Dakota. One map shows real well and facility locations, historical references, and a focused hypothetical scenario.
 
-The scenario models 15 real wells across eight of the 204 groups documented in the supplied tie-ins. The other 1,466 wells remain visible as unmodeled. The scenario uses selected pieces of the historical traces and two independently controlled compressors. Purple dashed lines identify assumed connections, including equipment connections and joins between traces. No new assumed link exceeds approximately 2 km. The supplied candidate gaps remain available as a reference layer.
+The scenario models 63 real wells across 28 of the 204 groups documented in the supplied tie-ins. The other 1,418 wells remain visible as unmodeled. The scenario uses 73 segments drawn from historical traces and two independently controlled compressors. The 20 added feeder groups reuse the existing scenario routes without new assumed joins. Purple dashed lines identify assumed connections, including equipment connections and joins between traces. No new assumed link exceeds approximately 2 km. The supplied candidate gaps remain available as a reference layer.
 
 ## Run locally
 
@@ -10,10 +10,12 @@ From the repository root, run `python3 -m http.server 3000` and visit `http://lo
 
 ## Try an outage
 
-- At baseline, 14 of 15 modeled wells can reach an operating plant. One is disconnected at baseline.
-- Close the **GROUP-0158 well tie-in** or its first pipeline segment, **Segment 001**, to isolate its two wells. Reset before trying another scenario.
-- Take either plant offline. The two wells in **GROUP-0158** retain a path to the other plant. With both plants offline, all 14 previously connected wells become newly affected.
-- Select either compressor to see its suction and discharge connections. The switch stops flow through the compressor edge. Other routes remain available when their directed paths stay open.
+Click or tap a modeled line or facility to toggle its operating state and view its details. Choose an asset in the sidebar to inspect it before making a change. Click a well or a reference feature to inspect it.
+
+- At baseline, 62 of 63 modeled wells can reach an operating plant. One is disconnected at baseline.
+- Close the **GROUP-0158 well tie-in** to isolate its two wells. Click the line again to reopen it.
+- Take either plant offline. The two wells in **GROUP-0158** retain a path to the other plant. With both plants offline, all 62 previously connected wells become newly affected.
+- Use **Reset** to restore the baseline after combining outages.
 
 The engine checks directed reachability backwards from active processing destinations. Modeled gas moves downstream from well tie-ins through open segments and from compressor suction to discharge. A compressor can be upstream or downstream of a given segment. This evaluates connectivity without calculating pressures, flow rates, capacity, or production volumes.
 

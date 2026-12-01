@@ -48,7 +48,7 @@ async function start() {
   let selected = null;
   let referenceSelection = null;
   const map = createMap(network, {
-    onAsset: select, onWell: select,
+    onAsset: toggleAsset, onWell: select,
     onReference(properties, spec) {
       selected = null;
       referenceSelection = { properties, spec };
@@ -60,6 +60,11 @@ async function start() {
     selected = asset;
     referenceSelection = null;
     render();
+  }
+
+  function toggleAsset(asset) {
+    network.toggle(asset.id);
+    select(asset);
   }
 
   function renderReference({ properties, spec }) {
@@ -145,19 +150,13 @@ async function start() {
   for (const compressor of network.compressors) {
     const item = document.createElement('li');
     const name = button(compressor.name, () => select(compressor), 'text-button');
-    const switchButton = button('', () => {
-      network.toggle(compressor.id);
-      select(compressor);
-    }, 'state-switch');
+    const switchButton = button('', () => toggleAsset(compressor), 'state-switch');
     item.append(name, switchButton);
     byId('compressors').append(item);
     compressorItems.set(compressor, { name, switchButton });
   }
   assetPicker.addEventListener('change', () => select(network.assets.get(assetPicker.value)));
-  toggle.addEventListener('click', () => {
-    network.toggle(selected?.id);
-    render();
-  });
+  toggle.addEventListener('click', () => toggleAsset(selected));
   byId('reset').addEventListener('click', () => {
     network.reset();
     render();

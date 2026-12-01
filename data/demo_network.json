@@ -783,6 +783,326 @@
         47.84853480788668
       ],
       "name": "GROUP-0406"
+    },
+    {
+      "id": "J-EXT-2159",
+      "coordinates": [
+        -103.6840833786,
+        47.9046565904
+      ],
+      "name": "Feeder junction 2159"
+    },
+    {
+      "id": "J-EXT-2174",
+      "coordinates": [
+        -103.224946371,
+        47.9369000665
+      ],
+      "name": "Feeder junction 2174"
+    },
+    {
+      "id": "J-EXT-2215",
+      "coordinates": [
+        -103.5294038067,
+        47.9628363771
+      ],
+      "name": "Feeder junction 2215"
+    },
+    {
+      "id": "J-EXT-2219",
+      "coordinates": [
+        -103.2942934879,
+        47.819
+      ],
+      "name": "Feeder junction 2219"
+    },
+    {
+      "id": "J-EXT-2222",
+      "coordinates": [
+        -103.2878300204,
+        47.8194675386
+      ],
+      "name": "Feeder junction 2222"
+    },
+    {
+      "id": "J-EXT-2234",
+      "coordinates": [
+        -103.6652905949,
+        47.90811
+      ],
+      "name": "Feeder junction 2234"
+    },
+    {
+      "id": "J-EXT-2236",
+      "coordinates": [
+        -103.5019201907,
+        47.9521975907
+      ],
+      "name": "Feeder junction 2236"
+    },
+    {
+      "id": "J-EXT-2252",
+      "coordinates": [
+        -103.687469685,
+        47.9061779744
+      ],
+      "name": "Feeder junction 2252"
+    },
+    {
+      "id": "J-EXT-2271",
+      "coordinates": [
+        -103.5018943361,
+        47.9467127314
+      ],
+      "name": "Feeder junction 2271"
+    },
+    {
+      "id": "J-EXT-2286",
+      "coordinates": [
+        -103.5312824441,
+        47.9637842041
+      ],
+      "name": "Feeder junction 2286"
+    },
+    {
+      "id": "J-EXT-2287",
+      "coordinates": [
+        -103.5349946767,
+        47.9656571331
+      ],
+      "name": "Feeder junction 2287"
+    },
+    {
+      "id": "J-EXT-2289",
+      "coordinates": [
+        -103.3208504182,
+        47.87842
+      ],
+      "name": "Feeder junction 2289"
+    },
+    {
+      "id": "J-EXT-2290",
+      "coordinates": [
+        -103.3168910093,
+        47.87842
+      ],
+      "name": "Feeder junction 2290"
+    },
+    {
+      "id": "J-EXT-2291",
+      "coordinates": [
+        -103.3113326877,
+        47.87842
+      ],
+      "name": "Feeder junction 2291"
+    },
+    {
+      "id": "J-EXT-2292",
+      "coordinates": [
+        -103.3057842374,
+        47.87842
+      ],
+      "name": "Feeder junction 2292"
+    },
+    {
+      "id": "J-EXT-2296",
+      "coordinates": [
+        -103.3058391479,
+        47.87842
+      ],
+      "name": "Feeder junction 2296"
+    },
+    {
+      "id": "J-EXT-2297",
+      "coordinates": [
+        -103.3196794511,
+        47.87842
+      ],
+      "name": "Feeder junction 2297"
+    },
+    {
+      "id": "J-EXT-2300",
+      "coordinates": [
+        -103.2327712862,
+        47.9354156354
+      ],
+      "name": "Feeder junction 2300"
+    },
+    {
+      "id": "J-EXT-2301",
+      "coordinates": [
+        -103.2359321775,
+        47.933278965
+      ],
+      "name": "Feeder junction 2301"
+    },
+    {
+      "id": "J-EXT-2317",
+      "coordinates": [
+        -103.0289348908,
+        47.8473437873
+      ],
+      "name": "Feeder junction 2317"
+    },
+    {
+      "id": "W-GROUP-0007",
+      "coordinates": [
+        -103.68518579,
+        47.903547319999994
+      ],
+      "name": "GROUP-0007"
+    },
+    {
+      "id": "W-GROUP-0035",
+      "coordinates": [
+        -103.22565567,
+        47.93547597
+      ],
+      "name": "GROUP-0035"
+    },
+    {
+      "id": "W-GROUP-0165",
+      "coordinates": [
+        -103.5287465599892,
+        47.96342400518155
+      ],
+      "name": "GROUP-0165"
+    },
+    {
+      "id": "W-GROUP-0181",
+      "coordinates": [
+        -103.29429344997354,
+        47.82008024043523
+      ],
+      "name": "GROUP-0181"
+    },
+    {
+      "id": "W-GROUP-0189",
+      "coordinates": [
+        -103.28807538998957,
+        47.81979842016314
+      ],
+      "name": "GROUP-0189"
+    },
+    {
+      "id": "W-GROUP-0224",
+      "coordinates": [
+        -103.66529068,
+        47.907113889999984
+      ],
+      "name": "GROUP-0224"
+    },
+    {
+      "id": "W-GROUP-0227",
+      "coordinates": [
+        -103.50041128,
+        47.952200790000006
+      ],
+      "name": "GROUP-0227"
+    },
+    {
+      "id": "W-GROUP-0260",
+      "coordinates": [
+        -103.68674315499949,
+        47.906909040016316
+      ],
+      "name": "GROUP-0260"
+    },
+    {
+      "id": "W-GROUP-0313",
+      "coordinates": [
+        -103.50081489001231,
+        47.94671502333717
+      ],
+      "name": "GROUP-0313"
+    },
+    {
+      "id": "W-GROUP-0375",
+      "coordinates": [
+        -103.53158262665295,
+        47.963515805230706
+      ],
+      "name": "GROUP-0375"
+    },
+    {
+      "id": "W-GROUP-0376",
+      "coordinates": [
+        -103.53713906999413,
+        47.963739585098864
+      ],
+      "name": "GROUP-0376"
+    },
+    {
+      "id": "W-GROUP-0388",
+      "coordinates": [
+        -103.32085037499535,
+        47.8782102851776
+      ],
+      "name": "GROUP-0388"
+    },
+    {
+      "id": "W-GROUP-0389",
+      "coordinates": [
+        -103.31689095499948,
+        47.87800233501973
+      ],
+      "name": "GROUP-0389"
+    },
+    {
+      "id": "W-GROUP-0390",
+      "coordinates": [
+        -103.31133267666345,
+        47.877937086789466
+      ],
+      "name": "GROUP-0390"
+    },
+    {
+      "id": "W-GROUP-0391",
+      "coordinates": [
+        -103.30578428,
+        47.877912959999996
+      ],
+      "name": "GROUP-0391"
+    },
+    {
+      "id": "W-GROUP-0414",
+      "coordinates": [
+        -103.30583931499949,
+        47.87639700501975
+      ],
+      "name": "GROUP-0414"
+    },
+    {
+      "id": "W-GROUP-0416",
+      "coordinates": [
+        -103.31967939249552,
+        47.87810074767266
+      ],
+      "name": "GROUP-0416"
+    },
+    {
+      "id": "W-GROUP-0430",
+      "coordinates": [
+        -103.23071719499717,
+        47.93404333507906
+      ],
+      "name": "GROUP-0430"
+    },
+    {
+      "id": "W-GROUP-0433",
+      "coordinates": [
+        -103.23685128,
+        47.933892939999986
+      ],
+      "name": "GROUP-0433"
+    },
+    {
+      "id": "W-GROUP-0496",
+      "coordinates": [
+        -103.02919220178839,
+        47.849068542043625
+      ],
+      "name": "GROUP-0496"
     }
   ],
   "segments": [
@@ -2629,6 +2949,418 @@
       ],
       "kind": "trace",
       "source": "TRACE-0074"
+    },
+    {
+      "id": "SEG-087",
+      "name": "Segment 087",
+      "from_id": "J-EXT-2159",
+      "to_id": "J-002",
+      "coordinates": [
+        [
+          -103.6840833786,
+          47.9046565904
+        ],
+        [
+          -103.68349,
+          47.90439
+        ],
+        [
+          -103.6770122405,
+          47.9073108807
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0261"
+    },
+    {
+      "id": "SEG-088",
+      "name": "Segment 088",
+      "from_id": "J-EXT-2174",
+      "to_id": "J-041",
+      "coordinates": [
+        [
+          -103.224946371,
+          47.9369000665
+        ],
+        [
+          -103.2209,
+          47.93599
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0241"
+    },
+    {
+      "id": "SEG-089",
+      "name": "Segment 089",
+      "from_id": "J-EXT-2215",
+      "to_id": "J-EXT-2236",
+      "coordinates": [
+        [
+          -103.5294038067,
+          47.9628363771
+        ],
+        [
+          -103.524,
+          47.96011
+        ],
+        [
+          -103.51298,
+          47.96011
+        ],
+        [
+          -103.50194,
+          47.9564
+        ],
+        [
+          -103.5019201907,
+          47.9521975907
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0180"
+    },
+    {
+      "id": "SEG-090",
+      "name": "Segment 090",
+      "from_id": "J-EXT-2219",
+      "to_id": "J-EXT-2222",
+      "coordinates": [
+        [
+          -103.2942934879,
+          47.819
+        ],
+        [
+          -103.28922,
+          47.819
+        ],
+        [
+          -103.2878300204,
+          47.8194675386
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0365"
+    },
+    {
+      "id": "SEG-091",
+      "name": "Segment 091",
+      "from_id": "J-EXT-2222",
+      "to_id": "J-077",
+      "coordinates": [
+        [
+          -103.2878300204,
+          47.8194675386
+        ],
+        [
+          -103.28372,
+          47.82085
+        ],
+        [
+          -103.28098,
+          47.82457
+        ],
+        [
+          -103.27823,
+          47.82457
+        ],
+        [
+          -103.26449,
+          47.832
+        ],
+        [
+          -103.26454,
+          47.84314
+        ],
+        [
+          -103.2618,
+          47.845
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0365"
+    },
+    {
+      "id": "SEG-092",
+      "name": "Segment 092",
+      "from_id": "J-EXT-2234",
+      "to_id": "J-003",
+      "coordinates": [
+        [
+          -103.6652905949,
+          47.90811
+        ],
+        [
+          -103.67524,
+          47.90811
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0260"
+    },
+    {
+      "id": "SEG-093",
+      "name": "Segment 093",
+      "from_id": "J-EXT-2236",
+      "to_id": "J-EXT-2271",
+      "coordinates": [
+        [
+          -103.5019201907,
+          47.9521975907
+        ],
+        [
+          -103.5018943361,
+          47.9467127314
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0180"
+    },
+    {
+      "id": "SEG-094",
+      "name": "Segment 094",
+      "from_id": "J-EXT-2252",
+      "to_id": "J-EXT-2159",
+      "coordinates": [
+        [
+          -103.687469685,
+          47.9061779744
+        ],
+        [
+          -103.6840833786,
+          47.9046565904
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0261"
+    },
+    {
+      "id": "SEG-095",
+      "name": "Segment 095",
+      "from_id": "J-EXT-2271",
+      "to_id": "J-014",
+      "coordinates": [
+        [
+          -103.5018943361,
+          47.9467127314
+        ],
+        [
+          -103.50187,
+          47.94155
+        ],
+        [
+          -103.49634,
+          47.93597
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0180"
+    },
+    {
+      "id": "SEG-096",
+      "name": "Segment 096",
+      "from_id": "J-EXT-2286",
+      "to_id": "J-EXT-2215",
+      "coordinates": [
+        [
+          -103.5312824441,
+          47.9637842041
+        ],
+        [
+          -103.5294038067,
+          47.9628363771
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0180"
+    },
+    {
+      "id": "SEG-097",
+      "name": "Segment 097",
+      "from_id": "J-EXT-2287",
+      "to_id": "J-EXT-2286",
+      "coordinates": [
+        [
+          -103.5349946767,
+          47.9656571331
+        ],
+        [
+          -103.5312824441,
+          47.9637842041
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0180"
+    },
+    {
+      "id": "SEG-098",
+      "name": "Segment 098",
+      "from_id": "J-EXT-2289",
+      "to_id": "J-EXT-2297",
+      "coordinates": [
+        [
+          -103.3208504182,
+          47.87842
+        ],
+        [
+          -103.3196794511,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-099",
+      "name": "Segment 099",
+      "from_id": "J-EXT-2290",
+      "to_id": "J-EXT-2291",
+      "coordinates": [
+        [
+          -103.3168910093,
+          47.87842
+        ],
+        [
+          -103.3113326877,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-100",
+      "name": "Segment 100",
+      "from_id": "J-EXT-2291",
+      "to_id": "J-EXT-2296",
+      "coordinates": [
+        [
+          -103.3113326877,
+          47.87842
+        ],
+        [
+          -103.3058391479,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-101",
+      "name": "Segment 101",
+      "from_id": "J-EXT-2292",
+      "to_id": "J-035",
+      "coordinates": [
+        [
+          -103.3057842374,
+          47.87842
+        ],
+        [
+          -103.29776,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-102",
+      "name": "Segment 102",
+      "from_id": "J-EXT-2296",
+      "to_id": "J-EXT-2292",
+      "coordinates": [
+        [
+          -103.3058391479,
+          47.87842
+        ],
+        [
+          -103.3057842374,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-103",
+      "name": "Segment 103",
+      "from_id": "J-EXT-2297",
+      "to_id": "J-EXT-2290",
+      "coordinates": [
+        [
+          -103.3196794511,
+          47.87842
+        ],
+        [
+          -103.3168910093,
+          47.87842
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0276"
+    },
+    {
+      "id": "SEG-104",
+      "name": "Segment 104",
+      "from_id": "J-EXT-2300",
+      "to_id": "J-EXT-2174",
+      "coordinates": [
+        [
+          -103.2327712862,
+          47.9354156354
+        ],
+        [
+          -103.22917,
+          47.93785
+        ],
+        [
+          -103.224946371,
+          47.9369000665
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0241"
+    },
+    {
+      "id": "SEG-105",
+      "name": "Segment 105",
+      "from_id": "J-EXT-2301",
+      "to_id": "J-EXT-2300",
+      "coordinates": [
+        [
+          -103.2359321775,
+          47.933278965
+        ],
+        [
+          -103.2327712862,
+          47.9354156354
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0241"
+    },
+    {
+      "id": "SEG-106",
+      "name": "Segment 106",
+      "from_id": "J-EXT-2317",
+      "to_id": "J-073",
+      "coordinates": [
+        [
+          -103.0289348908,
+          47.8473437873
+        ],
+        [
+          -103.00841,
+          47.84873
+        ],
+        [
+          -103.00849,
+          47.86544
+        ]
+      ],
+      "kind": "trace",
+      "source": "TRACE-0323"
     }
   ],
   "tie_ins": [
@@ -2796,6 +3528,434 @@
         "33-053-07389-00-00",
         "33-053-07391-00-00",
         "33-053-07394-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0007",
+      "name": "GROUP-0007 well tie-in",
+      "from_id": "W-GROUP-0007",
+      "to_id": "J-EXT-2159",
+      "coordinates": [
+        [
+          -103.68518579,
+          47.903547319999994
+        ],
+        [
+          -103.6840833786,
+          47.9046565904
+        ]
+      ],
+      "well_ids": [
+        "33-053-02783-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0035",
+      "name": "GROUP-0035 well tie-in",
+      "from_id": "W-GROUP-0035",
+      "to_id": "J-EXT-2174",
+      "coordinates": [
+        [
+          -103.22565567,
+          47.93547597
+        ],
+        [
+          -103.224946371,
+          47.9369000665
+        ]
+      ],
+      "well_ids": [
+        "33-053-03158-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0165",
+      "name": "GROUP-0165 well tie-in",
+      "from_id": "W-GROUP-0165",
+      "to_id": "J-EXT-2215",
+      "coordinates": [
+        [
+          -103.5287465599892,
+          47.96342400518155
+        ],
+        [
+          -103.5294038067,
+          47.9628363771
+        ]
+      ],
+      "well_ids": [
+        "33-053-03983-00-00",
+        "33-053-03996-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0181",
+      "name": "GROUP-0181 well tie-in",
+      "from_id": "W-GROUP-0181",
+      "to_id": "J-EXT-2219",
+      "coordinates": [
+        [
+          -103.29429344997354,
+          47.82008024043523
+        ],
+        [
+          -103.2942934879,
+          47.819
+        ]
+      ],
+      "well_ids": [
+        "33-053-04144-00-00",
+        "33-053-04145-00-00",
+        "33-053-04146-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0189",
+      "name": "GROUP-0189 well tie-in",
+      "from_id": "W-GROUP-0189",
+      "to_id": "J-EXT-2222",
+      "coordinates": [
+        [
+          -103.28807538998957,
+          47.81979842016314
+        ],
+        [
+          -103.2878300204,
+          47.8194675386
+        ]
+      ],
+      "well_ids": [
+        "33-053-04214-00-00",
+        "33-053-04215-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0224",
+      "name": "GROUP-0224 well tie-in",
+      "from_id": "W-GROUP-0224",
+      "to_id": "J-EXT-2234",
+      "coordinates": [
+        [
+          -103.66529068,
+          47.907113889999984
+        ],
+        [
+          -103.6652905949,
+          47.90811
+        ]
+      ],
+      "well_ids": [
+        "33-053-04636-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0227",
+      "name": "GROUP-0227 well tie-in",
+      "from_id": "W-GROUP-0227",
+      "to_id": "J-EXT-2236",
+      "coordinates": [
+        [
+          -103.50041128,
+          47.952200790000006
+        ],
+        [
+          -103.5019201907,
+          47.9521975907
+        ]
+      ],
+      "well_ids": [
+        "33-053-04675-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0260",
+      "name": "GROUP-0260 well tie-in",
+      "from_id": "W-GROUP-0260",
+      "to_id": "J-EXT-2252",
+      "coordinates": [
+        [
+          -103.68674315499949,
+          47.906909040016316
+        ],
+        [
+          -103.687469685,
+          47.9061779744
+        ]
+      ],
+      "well_ids": [
+        "33-053-04940-00-00",
+        "33-053-04941-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0313",
+      "name": "GROUP-0313 well tie-in",
+      "from_id": "W-GROUP-0313",
+      "to_id": "J-EXT-2271",
+      "coordinates": [
+        [
+          -103.50081489001231,
+          47.94671502333717
+        ],
+        [
+          -103.5018943361,
+          47.9467127314
+        ]
+      ],
+      "well_ids": [
+        "33-053-05755-00-00",
+        "33-053-05756-00-00",
+        "33-053-05757-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0375",
+      "name": "GROUP-0375 well tie-in",
+      "from_id": "W-GROUP-0375",
+      "to_id": "J-EXT-2286",
+      "coordinates": [
+        [
+          -103.53158262665295,
+          47.963515805230706
+        ],
+        [
+          -103.5312824441,
+          47.9637842041
+        ]
+      ],
+      "well_ids": [
+        "33-053-06889-00-00",
+        "33-053-06890-00-00",
+        "33-053-06891-00-00",
+        "33-053-06892-00-00",
+        "33-053-06893-00-00",
+        "33-053-06894-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0376",
+      "name": "GROUP-0376 well tie-in",
+      "from_id": "W-GROUP-0376",
+      "to_id": "J-EXT-2287",
+      "coordinates": [
+        [
+          -103.53713906999413,
+          47.963739585098864
+        ],
+        [
+          -103.5349946767,
+          47.9656571331
+        ]
+      ],
+      "well_ids": [
+        "33-053-06895-00-00",
+        "33-053-06896-00-00",
+        "33-053-06897-00-00",
+        "33-053-06898-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0388",
+      "name": "GROUP-0388 well tie-in",
+      "from_id": "W-GROUP-0388",
+      "to_id": "J-EXT-2289",
+      "coordinates": [
+        [
+          -103.32085037499535,
+          47.8782102851776
+        ],
+        [
+          -103.3208504182,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07109-00-00",
+        "33-053-07112-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0389",
+      "name": "GROUP-0389 well tie-in",
+      "from_id": "W-GROUP-0389",
+      "to_id": "J-EXT-2290",
+      "coordinates": [
+        [
+          -103.31689095499948,
+          47.87800233501973
+        ],
+        [
+          -103.3168910093,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07113-00-00",
+        "33-053-07114-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0390",
+      "name": "GROUP-0390 well tie-in",
+      "from_id": "W-GROUP-0390",
+      "to_id": "J-EXT-2291",
+      "coordinates": [
+        [
+          -103.31133267666345,
+          47.877937086789466
+        ],
+        [
+          -103.3113326877,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07119-00-00",
+        "33-053-07120-00-00",
+        "33-053-07527-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0391",
+      "name": "GROUP-0391 well tie-in",
+      "from_id": "W-GROUP-0391",
+      "to_id": "J-EXT-2292",
+      "coordinates": [
+        [
+          -103.30578428,
+          47.877912959999996
+        ],
+        [
+          -103.3057842374,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07123-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0414",
+      "name": "GROUP-0414 well tie-in",
+      "from_id": "W-GROUP-0414",
+      "to_id": "J-EXT-2296",
+      "coordinates": [
+        [
+          -103.30583931499949,
+          47.87639700501975
+        ],
+        [
+          -103.3058391479,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07574-00-00",
+        "33-053-07575-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0416",
+      "name": "GROUP-0416 well tie-in",
+      "from_id": "W-GROUP-0416",
+      "to_id": "J-EXT-2297",
+      "coordinates": [
+        [
+          -103.31967939249552,
+          47.87810074767266
+        ],
+        [
+          -103.3196794511,
+          47.87842
+        ]
+      ],
+      "well_ids": [
+        "33-053-07651-00-00",
+        "33-053-07652-00-00",
+        "33-053-07653-00-00",
+        "33-053-07655-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0430",
+      "name": "GROUP-0430 well tie-in",
+      "from_id": "W-GROUP-0430",
+      "to_id": "J-EXT-2300",
+      "coordinates": [
+        [
+          -103.23071719499717,
+          47.93404333507906
+        ],
+        [
+          -103.2327712862,
+          47.9354156354
+        ]
+      ],
+      "well_ids": [
+        "33-053-07892-00-00",
+        "33-053-07894-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0433",
+      "name": "GROUP-0433 well tie-in",
+      "from_id": "W-GROUP-0433",
+      "to_id": "J-EXT-2301",
+      "coordinates": [
+        [
+          -103.23685128,
+          47.933892939999986
+        ],
+        [
+          -103.2359321775,
+          47.933278965
+        ]
+      ],
+      "well_ids": [
+        "33-053-07938-00-00"
+      ],
+      "source": "Supplied illustrative well tie-ins"
+    },
+    {
+      "id": "GROUP-0496",
+      "name": "GROUP-0496 well tie-in",
+      "from_id": "W-GROUP-0496",
+      "to_id": "J-EXT-2317",
+      "coordinates": [
+        [
+          -103.02919220178839,
+          47.849068542043625
+        ],
+        [
+          -103.0289348908,
+          47.8473437873
+        ]
+      ],
+      "well_ids": [
+        "33-053-09960-00-00",
+        "33-053-09961-00-00",
+        "33-053-09962-00-00",
+        "33-053-09963-00-00",
+        "33-053-09964-00-00"
       ],
       "source": "Supplied illustrative well tie-ins"
     }
