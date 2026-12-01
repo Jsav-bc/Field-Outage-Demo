@@ -37,7 +37,11 @@ export function createSimulation(network) {
       const node = group.connection_node_id;
       group.status = reachable.has(node) ? 'connected' : baseline.has(node) ? 'affected' : 'baseline';
       counts[group.status] += group.well_ids.length;
-      for (const id of group.well_ids) wellById.get(id).is_affected = group.status === 'affected';
+      for (const id of group.well_ids) {
+        const well = wellById.get(id);
+        well.status = group.status;
+        well.is_affected = group.status === 'affected';
+      }
     }
     return counts;
   }

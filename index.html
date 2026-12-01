@@ -12,6 +12,7 @@
 <body>
   <header><div class="shell"><p class="context">Chord Energy · McKenzie County, North Dakota</p><h1>Midstream Outage Impact Simulator</h1></div></header>
   <main class="shell">
+    <p class="scenario-note">Well locations come from public records. Outage routes and dependencies are hypothetical. Scenario results do not forecast Chord Energy or ONEOK operations.</p>
     <dl class="metrics" aria-live="polite">
       <div><dt>Modeled wells</dt><dd id="modeled">—</dd></div>
       <div><dt>Connected wells</dt><dd id="connected">—</dd></div>
@@ -22,8 +23,8 @@
     <div class="workspace">
       <section class="maps" aria-label="Network and reference maps">
         <nav aria-label="Map view">
-          <button id="show-demo" aria-pressed="true">Fictional simulation</button>
-          <button id="show-reference" aria-pressed="false">Geographic reference</button>
+          <button id="show-demo" aria-pressed="true">Network schematic</button>
+          <button id="show-reference" aria-pressed="false">Well map</button>
         </nav>
         <div id="demo-map" class="map schematic" aria-label="Fictional network schematic"></div>
         <div id="reference-map" class="map" aria-label="McKenzie County geographic reference" hidden></div>
@@ -32,7 +33,7 @@
       <aside>
         <section id="simulation-panel">
           <h2>Outage controls</h2>
-          <label for="asset">Pipeline or compressor</label>
+          <label for="asset">Hypothetical pipeline or compressor</label>
           <select id="asset"><option value="">Choose an asset</option></select>
           <div id="selected" aria-live="polite"><p>Select an asset on the map or from the list.</p></div>
           <button id="toggle" disabled>Change operating state</button>
@@ -46,7 +47,7 @@
       </aside>
     </div>
     <p id="error" role="alert" hidden></p>
-    <footer>Historical routes are approximate and gathering connections are illustrative. The fictional network demonstrates connectivity only. Simulated impacts are not forecasts of actual Chord Energy or ONEOK operations.</footer>
+    <footer>Historical routes are approximate and gathering connections are illustrative. Reference infrastructure is shown for geographic context.</footer>
   </main>
 </body>
 </html>

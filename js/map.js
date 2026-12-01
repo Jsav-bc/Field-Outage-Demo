@@ -1,6 +1,12 @@
+import { wellStatusLabels } from './well-inventory.js';
+
 export const colors = {
   blue: '#2364a3', orange: '#c26613', green: '#21744d',
   red: '#bd3435', gray: '#657581', teal: '#127180'
+};
+
+const wellColors = {
+  connected: colors.blue, affected: colors.red, baseline: colors.gray, unmodeled: colors.gray
 };
 
 function square(latlng, color, title) {
@@ -18,7 +24,8 @@ export function createDemoMap(simulation, select) {
   const bounds = [[-4, -8], [111, 138]];
   const segmentLayers = new Map();
   const compressorLayers = new Map();
-  const wellLayers = new Map();
+  const branches = new Map();
+  const branchLayers = new Map();
   const nodes = new Map(simulation.junctions.map(node => [node.node_id, node]));
   const location = asset => [asset.latitude, asset.longitude];
 
@@ -34,17 +41,20 @@ export function createDemoMap(simulation, select) {
     segmentLayers.set(segment.segment_id, line);
   }
   for (const group of simulation.groups) {
-    const anchor = nodes.get(group.connection_node_id);
-    const marker = L.circleMarker(location(anchor), { radius: 6, weight: 2, color: '#fff', fillOpacity: 1 }).addTo(map);
-    marker.bindTooltip(() => `${group.name} · ${group.well_count} wells · ${group.status}`);
-    wellLayers.set(group.group_id, [marker]);
+    const id = group.connection_node_id;
+    const branch = branches.get(id) ?? { firstGroup: group, wellCount: 0 };
+    branch.wellCount += group.well_count;
+    branches.set(id, branch);
   }
-  for (const well of simulation.wells) {
-    const marker = L.circleMarker(location(well), {
-      radius: 3.2, weight: 1, color: '#fff', fillOpacity: 1
-    }).addTo(map);
-    tooltip(marker, well.well_name);
-    wellLayers.get(well.group_id).push(marker);
+  for (const [id, { firstGroup, wellCount }] of branches) {
+    const node = nodes.get(id);
+    const marker = L.circleMarker(location(node), { radius: 7, weight: 2, color: '#fff', fillOpacity: 1 }).addTo(map);
+    marker.bindTooltip(() => {
+      const label = document.createElement('span');
+      label.textContent = `${node.label} · ${wellCount} wells · ${wellStatusLabels[firstGroup.status]}`;
+      return label;
+    });
+    branchLayers.set(id, marker);
   }
   for (const plant of simulation.plants) {
     tooltip(square(location(nodes.get(plant.node_id)), colors.green, plant.plant_name).addTo(map), plant.plant_name);
@@ -70,9 +80,8 @@ export function createDemoMap(simulation, select) {
         marker.style.setProperty('--asset-color', compressor.is_active ? colors.orange : colors.red);
         marker.style.outline = compressor.compressor_id === selected ? '2px solid #142c37' : '';
       }
-      for (const group of simulation.groups) {
-        const color = { connected: colors.blue, affected: colors.red, baseline: colors.gray }[group.status];
-        for (const marker of wellLayers.get(group.group_id)) marker.setStyle({ fillColor: color });
+      for (const [id, { firstGroup }] of branches) {
+        branchLayers.get(id).setStyle({ fillColor: wellColors[firstGroup.status] });
       }
     }
   };
@@ -90,6 +99,8 @@ export const referenceLayers = [
 
 export function createReferenceMap() {
   const map = L.map('reference-map').setView([47.75, -103.4], 9);
+  const wellMarkers = new Map();
+  map.createPane('wellPoints').style.zIndex = '450';
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -97,14 +108,24 @@ export function createReferenceMap() {
 
   return {
     show() { map.invalidateSize(); },
+    updateWells(statusFor) {
+      for (const [id, marker] of wellMarkers) {
+        marker.setStyle({ fillColor: wellColors[statusFor(id)] });
+      }
+    },
     add(data, spec, select) {
+      const isWells = spec.file === 'wells';
       const layer = L.geoJSON(data, {
         style: { color: spec.color, weight: 3, dashArray: spec.kind === 'dashed' ? '6 6' : null },
         pointToLayer(feature, latlng) {
           return spec.kind === 'square' ? square(latlng, spec.color, feature.properties?.name) :
-            L.circleMarker(latlng, { radius: 4, weight: 1, color: '#fff', fillColor: spec.color, fillOpacity: 1 });
+            L.circleMarker(latlng, {
+              pane: isWells ? 'wellPoints' : 'overlayPane', radius: 4, weight: 1,
+              color: '#fff', fillColor: spec.color, fillOpacity: 1
+            });
         },
         onEachFeature(feature, featureLayer) {
+          if (isWells) wellMarkers.set(feature.properties.api_number, featureLayer);
           featureLayer.on('click', () => select(feature.properties ?? {}));
         }
       }).addTo(map);

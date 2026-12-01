@@ -1,6 +1,8 @@
 # Chord Energy Midstream Outage Impact Simulator
 
-A static Leaflet proof of concept for McKenzie County, North Dakota. The geographic view shows public and historical reference data. The fictional schematic uses arbitrary coordinates and demo well IDs. Geographic wells are counted separately as unmodeled, with no association to the schematic.
+A static Leaflet proof of concept for McKenzie County, North Dakota. The simulation uses public records for real Chord wells, including well names, API numbers, operators, and coordinates. The scenario topology is hypothetical and uses its own schematic coordinates. The geographic map shows scenario results on the real wells and displays historical infrastructure for context.
+
+The scenario uses the 556 unique well API numbers in the 204 groups documented in the supplied illustrative tie-ins. The scenario stores those memberships and their demo branch assignments. Groups were sorted by group ID and assigned in rotation to Branches A, B, C, and D. This assignment is arbitrary and does not use historical lines, compressor locations, or geographic distance. The other 925 wells remain unmodeled.
 
 ## Run locally
 
@@ -8,10 +10,10 @@ From the repository root, run `python3 -m http.server 3000` and visit `http://lo
 
 ## Try an outage
 
-- At baseline, 17 of 20 fictional wells can reach a processing plant. Three are disconnected at baseline.
-- Close **West feeder** to affect five wells. Reset restores the baseline.
-- Disable **Demo booster** to make **Main route** unavailable while its operating state stays active. The alternate route keeps all 17 baseline-connected wells connected.
-- With the compressor disabled, close **Alternate route** to affect the eight North wells. Reset restores both assets.
+- At baseline, 399 of 556 modeled wells can reach the demo processing plant. The 157 wells on Branch D are disconnected at baseline.
+- Close **Branch B feeder** to affect 134 wells. Reset restores the baseline.
+- Disable **Demo booster** to make **Main route** unavailable while its operating state stays active. The alternate route keeps all 399 baseline-connected wells connected.
+- With the compressor disabled, close **Alternate route** to affect the 129 Branch A wells. Reset restores both assets.
 
 The engine traverses available segments in both directions, starting from all active processing plants. Reachability is a simplified connectivity test with no capacity, flow, pressure, or production-volume calculations.
 

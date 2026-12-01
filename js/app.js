@@ -1,4 +1,5 @@
 import { createSimulation } from './simulation.js';
+import { linkWellInventory, wellStatusLabels } from './well-inventory.js';
 import { colors, createDemoMap, createReferenceMap, referenceLayers } from './map.js';
 
 const byId = id => document.getElementById(id);
@@ -27,7 +28,7 @@ function legend(entries) {
   }));
 }
 
-function showReferenceFeature(properties, spec) {
+function showReferenceFeature(properties, spec, wellStatus) {
   const heading = document.createElement('h3');
   heading.textContent = properties.name ?? spec.label;
   const source = paragraph(`Source: ${properties.source ?? spec.source}`);
@@ -38,7 +39,8 @@ function showReferenceFeature(properties, spec) {
       item.className = 'attribute';
       return item;
     });
-  byId('reference-info').replaceChildren(heading, source, ...attributes);
+  const summary = wellStatus ? [wellStatus] : [];
+  byId('reference-info').replaceChildren(heading, ...summary, source, ...attributes);
 }
 
 const layerControls = referenceLayers.map(spec => {
@@ -64,20 +66,28 @@ const references = layerControls.map(async ({ checkbox, caption, spec }) => {
     }
     const count = data.features.length;
     const fields = [...new Set(data.features.flatMap(feature => Object.keys(feature.properties ?? {})))].sort();
-    if (spec.file === 'wells') byId('unmodeled').textContent = count.toLocaleString();
     caption.textContent = `${spec.label} · ${count.toLocaleString()}${count === spec.count ? '' : ` (expected ${spec.count})`}`;
     caption.title = `Fields: ${fields.join(', ')}`;
     return { checkbox, data, spec };
   } catch (error) {
+    checkbox.checked = false;
     caption.textContent = `${spec.label} · ${error.message}`;
-    if (spec.file === 'wells') byId('unmodeled').textContent = 'Unavailable';
     return null;
   }
 });
 
 async function start() {
   if (!window.L) throw new Error('Leaflet could not load. Check your connection and reload.');
-  const simulation = createSimulation(await fetchData('demo_network.json'));
+  const [scenario, inventory] = await Promise.all([
+    fetchData('demo_network.json'),
+    references[referenceLayers.findIndex(spec => spec.file === 'wells')]
+  ]);
+  if (!inventory) throw new Error('The Chord well inventory is unavailable.');
+  const { network, unmodeled } = linkWellInventory(scenario, inventory.data);
+  const simulation = createSimulation(network);
+  const wells = new Map(simulation.wells.map(well => [well.well_id, well]));
+  const statusFor = id => wells.get(id)?.status ?? 'unmodeled';
+  byId('unmodeled').textContent = unmodeled.toLocaleString();
   const assets = new Map([
     ...simulation.segments.map(segment => [segment.segment_id, segment]),
     ...simulation.compressors.map(compressor => [compressor.compressor_id, compressor])
@@ -87,6 +97,7 @@ async function start() {
   let selected = '';
   const demoMap = createDemoMap(simulation, select);
   let referenceMap;
+  let inspectedWell;
   let view = 'demo';
 
   function select(id) {
@@ -98,6 +109,8 @@ async function start() {
   function render() {
     for (const [key, count] of Object.entries(simulation.evaluate())) byId(key).textContent = count.toLocaleString();
     demoMap.update(selected);
+    referenceMap?.updateWells(statusFor);
+    updateWellDetails();
     const asset = assets.get(selected);
     toggle.disabled = !asset;
     if (!asset) {
@@ -128,6 +141,18 @@ async function start() {
   toggle.addEventListener('click', () => { simulation.toggle(selected); render(); });
   byId('reset').addEventListener('click', () => { simulation.reset(); render(); });
 
+  function updateWellDetails() {
+    if (inspectedWell) {
+      inspectedWell.status.textContent = wellStatusLabels[statusFor(inspectedWell.id)];
+    }
+  }
+
+  function inspectFeature(properties, spec) {
+    inspectedWell = spec.file === 'wells' ? { id: properties.api_number, status: paragraph('') } : null;
+    showReferenceFeature(properties, spec, inspectedWell?.status);
+    updateWellDetails();
+  }
+
   function showMap(nextView) {
     view = nextView;
     const demo = view === 'demo';
@@ -135,12 +160,13 @@ async function start() {
       const active = view === name;
       byId(`show-${name}`).setAttribute('aria-pressed', active);
       byId(`${name}-map`).hidden = !active;
-      byId(`${name === 'demo' ? 'simulation' : 'reference'}-panel`).hidden = !active;
+
     }
+    byId('reference-panel').hidden = demo;
     if (demo) {
       demoMap.show();
       legend([
-        ['Connected wells', colors.blue, 'dot'], ['Available segment', colors.teal, 'line'],
+        ['Connected branch', colors.blue, 'dot'], ['Available segment', colors.teal, 'line'],
         ['Compressor', colors.orange, 'square'], ['Processing plant', colors.green, 'square'],
         ['Affected or unavailable', colors.red, 'dot'], ['Baseline disconnected', colors.gray, 'dot']
       ]);
@@ -151,13 +177,19 @@ async function start() {
       for (const reference of references) reference.then(result => {
         if (!result) return;
         const { data, spec, checkbox } = result;
-        const setVisible = referenceMap.add(data, spec, properties => showReferenceFeature(properties, spec));
+        const setVisible = referenceMap.add(data, spec, properties => inspectFeature(properties, spec));
+        if (spec.file === 'wells') referenceMap.updateWells(statusFor);
         checkbox.disabled = false;
         checkbox.addEventListener('change', () => setVisible(checkbox.checked));
       });
     }
     referenceMap.show();
-    legend(referenceLayers.map(({ label, color, kind }) => [label, color, kind]));
+    legend([
+      ['Connected wells', colors.blue, 'dot'], ['Newly affected wells', colors.red, 'dot'],
+      ['Baseline disconnected or unmodeled wells', colors.gray, 'dot'],
+      ...referenceLayers.filter(spec => spec.file !== 'wells' && spec.file !== 'well_groups')
+        .map(({ label, color, kind }) => [label, color, kind])
+    ]);
   }
 
   byId('show-demo').addEventListener('click', () => showMap('demo'));

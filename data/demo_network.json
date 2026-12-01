@@ -3,22 +3,26 @@
     {
       "node_id": "north",
       "latitude": 90,
-      "longitude": 20
+      "longitude": 20,
+      "label": "Branch A"
     },
     {
       "node_id": "west",
       "latitude": 48,
-      "longitude": 10
+      "longitude": 10,
+      "label": "Branch B"
     },
     {
       "node_id": "south",
       "latitude": 10,
-      "longitude": 24
+      "longitude": 24,
+      "label": "Branch C"
     },
     {
       "node_id": "isolated",
       "latitude": 10,
-      "longitude": 84
+      "longitude": 84,
+      "label": "Branch D"
     },
     {
       "node_id": "split",
@@ -39,7 +43,7 @@
   "segments": [
     {
       "segment_id": "NORTH",
-      "name": "North feeder",
+      "name": "Branch A feeder",
       "from_node_id": "north",
       "to_node_id": "split",
       "geometry": {
@@ -62,7 +66,7 @@
     },
     {
       "segment_id": "WEST",
-      "name": "West feeder",
+      "name": "Branch B feeder",
       "from_node_id": "west",
       "to_node_id": "merge",
       "geometry": {
@@ -85,7 +89,7 @@
     },
     {
       "segment_id": "SOUTH",
-      "name": "South feeder",
+      "name": "Branch C feeder",
       "from_node_id": "south",
       "to_node_id": "merge",
       "geometry": {
@@ -200,238 +204,1988 @@
   ],
   "well_groups": [
     {
-      "group_id": "GROUP-NORTH",
-      "name": "North group",
+      "group_id": "GROUP-0002",
       "well_ids": [
-        "NORTH-01",
-        "NORTH-02",
-        "NORTH-03",
-        "NORTH-04",
-        "NORTH-05",
-        "NORTH-06",
-        "NORTH-07",
-        "NORTH-08"
+        "33-053-01712-00-00"
       ],
-      "well_count": 8,
+      "well_count": 1,
       "connection_node_id": "north"
     },
     {
-      "group_id": "GROUP-WEST",
-      "name": "West group",
+      "group_id": "GROUP-0004",
       "well_ids": [
-        "WEST-01",
-        "WEST-02",
-        "WEST-03",
-        "WEST-04",
-        "WEST-05"
+        "33-053-01841-00-00"
       ],
-      "well_count": 5,
+      "well_count": 1,
       "connection_node_id": "west"
     },
     {
-      "group_id": "GROUP-SOUTH",
-      "name": "South group",
+      "group_id": "GROUP-0006",
       "well_ids": [
-        "SOUTH-01",
-        "SOUTH-02",
-        "SOUTH-03",
-        "SOUTH-04"
+        "33-053-02324-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0007",
+      "well_ids": [
+        "33-053-02783-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0008",
+      "well_ids": [
+        "33-053-02806-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0009",
+      "well_ids": [
+        "33-053-02849-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0010",
+      "well_ids": [
+        "33-053-02922-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0011",
+      "well_ids": [
+        "33-053-02948-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0012",
+      "well_ids": [
+        "33-053-02956-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0015",
+      "well_ids": [
+        "33-053-03024-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0016",
+      "well_ids": [
+        "33-053-03044-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0018",
+      "well_ids": [
+        "33-053-03059-00-00",
+        "33-053-08800-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0019",
+      "well_ids": [
+        "33-053-03067-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0020",
+      "well_ids": [
+        "33-053-03073-00-00",
+        "33-053-04316-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0023",
+      "well_ids": [
+        "33-053-03081-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0024",
+      "well_ids": [
+        "33-053-03105-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0025",
+      "well_ids": [
+        "33-053-03107-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0030",
+      "well_ids": [
+        "33-053-03132-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0031",
+      "well_ids": [
+        "33-053-03133-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0033",
+      "well_ids": [
+        "33-053-03141-00-00",
+        "33-053-04927-00-00",
+        "33-053-07343-00-00",
+        "33-053-07344-00-00",
+        "33-053-07345-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0035",
+      "well_ids": [
+        "33-053-03158-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0036",
+      "well_ids": [
+        "33-053-03163-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0037",
+      "well_ids": [
+        "33-053-03175-00-00",
+        "33-053-04741-00-00",
+        "33-053-04742-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0040",
+      "well_ids": [
+        "33-053-03216-00-00",
+        "33-053-06415-00-00",
+        "33-053-06416-00-00",
+        "33-053-06417-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0044",
+      "well_ids": [
+        "33-053-03236-00-00",
+        "33-053-09309-00-00",
+        "33-053-09312-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0048",
+      "well_ids": [
+        "33-053-03290-00-00",
+        "33-053-05809-00-00",
+        "33-053-05810-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0049",
+      "well_ids": [
+        "33-053-03291-00-00",
+        "33-053-04959-00-00",
+        "33-053-04960-00-00",
+        "33-053-04961-00-00",
+        "33-053-04962-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0050",
+      "well_ids": [
+        "33-053-03292-00-00",
+        "33-053-06398-00-00",
+        "33-053-06399-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0051",
+      "well_ids": [
+        "33-053-03293-00-00",
+        "33-053-06145-00-00",
+        "33-053-06146-00-00",
+        "33-053-06147-00-00",
+        "33-053-06211-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0054",
+      "well_ids": [
+        "33-053-03311-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0055",
+      "well_ids": [
+        "33-053-03315-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0058",
+      "well_ids": [
+        "33-053-03335-00-00",
+        "33-053-05506-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0060",
+      "well_ids": [
+        "33-053-03354-00-00",
+        "33-053-04868-00-00",
+        "33-053-04869-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0064",
+      "well_ids": [
+        "33-053-03371-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0065",
+      "well_ids": [
+        "33-053-03374-00-00",
+        "33-053-05604-00-00",
+        "33-053-05605-00-00",
+        "33-053-05606-00-00",
+        "33-053-05607-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0066",
+      "well_ids": [
+        "33-053-03376-00-00",
+        "33-053-04756-00-00",
+        "33-053-06411-00-00",
+        "33-053-06412-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0069",
+      "well_ids": [
+        "33-053-03385-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0077",
+      "well_ids": [
+        "33-053-03423-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0078",
+      "well_ids": [
+        "33-053-03424-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0079",
+      "well_ids": [
+        "33-053-03425-00-00",
+        "33-053-06105-00-00",
+        "33-053-06106-00-00",
+        "33-053-06107-00-00",
+        "33-053-06163-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0086",
+      "well_ids": [
+        "33-053-03462-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0090",
+      "well_ids": [
+        "33-053-03473-00-00",
+        "33-053-04608-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0092",
+      "well_ids": [
+        "33-053-03486-00-00",
+        "33-053-03907-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0099",
+      "well_ids": [
+        "33-053-03521-00-00",
+        "33-053-07231-00-00",
+        "33-053-07232-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0100",
+      "well_ids": [
+        "33-053-03529-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0102",
+      "well_ids": [
+        "33-053-03540-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0107",
+      "well_ids": [
+        "33-053-03591-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0112",
+      "well_ids": [
+        "33-053-03651-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0114",
+      "well_ids": [
+        "33-053-03670-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0118",
+      "well_ids": [
+        "33-053-03700-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0120",
+      "well_ids": [
+        "33-053-03702-00-00",
+        "33-053-05124-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0126",
+      "well_ids": [
+        "33-053-03748-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0130",
+      "well_ids": [
+        "33-053-03760-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0132",
+      "well_ids": [
+        "33-053-03775-00-00",
+        "33-053-09303-00-00",
+        "33-053-09352-00-00",
+        "33-053-09370-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0137",
+      "well_ids": [
+        "33-053-03794-00-00",
+        "33-053-05421-00-00",
+        "33-053-05422-00-00",
+        "33-053-07976-00-00",
+        "33-053-07977-00-00",
+        "33-053-07978-00-00",
+        "33-053-07979-00-00"
+      ],
+      "well_count": 7,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0141",
+      "well_ids": [
+        "33-053-03816-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0143",
+      "well_ids": [
+        "33-053-03847-00-00",
+        "33-053-03848-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0144",
+      "well_ids": [
+        "33-053-03849-00-00",
+        "33-053-03851-00-00",
+        "33-053-03852-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0145",
+      "well_ids": [
+        "33-053-03859-00-00",
+        "33-053-03860-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0148",
+      "well_ids": [
+        "33-053-03904-00-00",
+        "33-053-04918-00-00",
+        "33-053-04919-00-00",
+        "33-053-04920-00-00",
+        "33-053-04921-00-00",
+        "33-053-05494-00-00",
+        "33-053-05800-00-00"
+      ],
+      "well_count": 7,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0150",
+      "well_ids": [
+        "33-053-03915-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0151",
+      "well_ids": [
+        "33-053-03927-00-00",
+        "33-053-04951-00-00",
+        "33-053-04952-00-00",
+        "33-053-04953-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0153",
+      "well_ids": [
+        "33-053-03933-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0154",
+      "well_ids": [
+        "33-053-03935-00-00",
+        "33-053-05684-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0156",
+      "well_ids": [
+        "33-053-03943-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0158",
+      "well_ids": [
+        "33-053-03946-00-00",
+        "33-053-04671-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0160",
+      "well_ids": [
+        "33-053-03964-00-00",
+        "33-053-03965-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0163",
+      "well_ids": [
+        "33-053-03971-00-00",
+        "33-053-04668-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0165",
+      "well_ids": [
+        "33-053-03983-00-00",
+        "33-053-03996-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0167",
+      "well_ids": [
+        "33-053-03999-00-00",
+        "33-053-05033-00-00",
+        "33-053-06434-00-00",
+        "33-053-06435-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0172",
+      "well_ids": [
+        "33-053-04061-00-00",
+        "33-053-04062-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0174",
+      "well_ids": [
+        "33-053-04067-00-00",
+        "33-053-10372-00-00",
+        "33-053-10425-00-00",
+        "33-053-10426-00-00",
+        "33-053-10427-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0181",
+      "well_ids": [
+        "33-053-04144-00-00",
+        "33-053-04145-00-00",
+        "33-053-04146-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0182",
+      "well_ids": [
+        "33-053-04148-00-00",
+        "33-053-04149-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0183",
+      "well_ids": [
+        "33-053-04192-00-00",
+        "33-053-04193-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0184",
+      "well_ids": [
+        "33-053-04196-00-00",
+        "33-053-08909-00-00",
+        "33-053-08910-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0189",
+      "well_ids": [
+        "33-053-04214-00-00",
+        "33-053-04215-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0190",
+      "well_ids": [
+        "33-053-04229-00-00",
+        "33-053-04908-00-00",
+        "33-053-04909-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0193",
+      "well_ids": [
+        "33-053-04279-00-00",
+        "33-053-06318-00-00",
+        "33-053-06319-00-00",
+        "33-053-06402-00-00"
       ],
       "well_count": 4,
       "connection_node_id": "south"
     },
     {
-      "group_id": "GROUP-ISOLATED",
-      "name": "Isolated group",
+      "group_id": "GROUP-0197",
       "well_ids": [
-        "ISOLATED-01",
-        "ISOLATED-02",
-        "ISOLATED-03"
+        "33-053-04307-00-00",
+        "33-053-05741-00-00",
+        "33-053-05742-00-00",
+        "33-053-05802-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0203",
+      "well_ids": [
+        "33-053-04387-00-00",
+        "33-053-04388-00-00",
+        "33-053-04615-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0204",
+      "well_ids": [
+        "33-053-04393-00-00",
+        "33-053-04394-00-00",
+        "33-053-04395-00-00",
+        "33-053-04396-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0209",
+      "well_ids": [
+        "33-053-04500-00-00",
+        "33-053-04657-00-00",
+        "33-053-05098-00-00",
+        "33-053-05099-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0212",
+      "well_ids": [
+        "33-053-04517-00-00",
+        "33-053-08849-00-00",
+        "33-053-08850-00-00"
       ],
       "well_count": 3,
       "connection_node_id": "isolated"
-    }
-  ],
-  "wells": [
-    {
-      "well_id": "NORTH-01",
-      "well_name": "North demonstration well 1",
-      "group_id": "GROUP-NORTH",
-      "latitude": 96,
-      "longitude": 14,
-      "operator": "Fictional operator",
-      "is_affected": false
     },
     {
-      "well_id": "NORTH-02",
-      "well_name": "North demonstration well 2",
-      "group_id": "GROUP-NORTH",
-      "latitude": 96,
-      "longitude": 18,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0213",
+      "well_ids": [
+        "33-053-04526-00-00",
+        "33-053-04712-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
     },
     {
-      "well_id": "NORTH-03",
-      "well_name": "North demonstration well 3",
-      "group_id": "GROUP-NORTH",
-      "latitude": 96,
-      "longitude": 22,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0214",
+      "well_ids": [
+        "33-053-04527-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
     },
     {
-      "well_id": "NORTH-04",
-      "well_name": "North demonstration well 4",
-      "group_id": "GROUP-NORTH",
-      "latitude": 96,
-      "longitude": 26,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0216",
+      "well_ids": [
+        "33-053-04545-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
     },
     {
-      "well_id": "NORTH-05",
-      "well_name": "North demonstration well 5",
-      "group_id": "GROUP-NORTH",
-      "latitude": 100,
-      "longitude": 14,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0217",
+      "well_ids": [
+        "33-053-04547-00-00",
+        "33-053-06609-00-00",
+        "33-053-06647-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
     },
     {
-      "well_id": "NORTH-06",
-      "well_name": "North demonstration well 6",
-      "group_id": "GROUP-NORTH",
-      "latitude": 100,
-      "longitude": 18,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0219",
+      "well_ids": [
+        "33-053-04587-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
     },
     {
-      "well_id": "NORTH-07",
-      "well_name": "North demonstration well 7",
-      "group_id": "GROUP-NORTH",
-      "latitude": 100,
-      "longitude": 22,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0220",
+      "well_ids": [
+        "33-053-04592-00-00",
+        "33-053-04593-00-00",
+        "33-053-04594-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
     },
     {
-      "well_id": "NORTH-08",
-      "well_name": "North demonstration well 8",
-      "group_id": "GROUP-NORTH",
-      "latitude": 100,
-      "longitude": 26,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0221",
+      "well_ids": [
+        "33-053-04607-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
     },
     {
-      "well_id": "WEST-01",
-      "well_name": "West demonstration well 1",
-      "group_id": "GROUP-WEST",
-      "latitude": 54,
-      "longitude": 4,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0224",
+      "well_ids": [
+        "33-053-04636-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
     },
     {
-      "well_id": "WEST-02",
-      "well_name": "West demonstration well 2",
-      "group_id": "GROUP-WEST",
-      "latitude": 54,
-      "longitude": 8,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0225",
+      "well_ids": [
+        "33-053-04641-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
     },
     {
-      "well_id": "WEST-03",
-      "well_name": "West demonstration well 3",
-      "group_id": "GROUP-WEST",
-      "latitude": 54,
-      "longitude": 12,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0227",
+      "well_ids": [
+        "33-053-04675-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
     },
     {
-      "well_id": "WEST-04",
-      "well_name": "West demonstration well 4",
-      "group_id": "GROUP-WEST",
-      "latitude": 54,
-      "longitude": 16,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0230",
+      "well_ids": [
+        "33-053-04694-00-00",
+        "33-053-04697-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
     },
     {
-      "well_id": "WEST-05",
-      "well_name": "West demonstration well 5",
-      "group_id": "GROUP-WEST",
-      "latitude": 58,
-      "longitude": 4,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0231",
+      "well_ids": [
+        "33-053-04700-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
     },
     {
-      "well_id": "SOUTH-01",
-      "well_name": "South demonstration well 1",
-      "group_id": "GROUP-SOUTH",
-      "latitude": 16,
-      "longitude": 18,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0232",
+      "well_ids": [
+        "33-053-04707-00-00",
+        "33-053-05428-00-00",
+        "33-053-05429-00-00",
+        "33-053-05737-00-00",
+        "33-053-05738-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "north"
     },
     {
-      "well_id": "SOUTH-02",
-      "well_name": "South demonstration well 2",
-      "group_id": "GROUP-SOUTH",
-      "latitude": 16,
-      "longitude": 22,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0233",
+      "well_ids": [
+        "33-053-04708-00-00",
+        "33-053-04963-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
     },
     {
-      "well_id": "SOUTH-03",
-      "well_name": "South demonstration well 3",
-      "group_id": "GROUP-SOUTH",
-      "latitude": 16,
-      "longitude": 26,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0234",
+      "well_ids": [
+        "33-053-04709-00-00",
+        "33-053-04710-00-00",
+        "33-053-04711-00-00",
+        "33-053-07388-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
     },
     {
-      "well_id": "SOUTH-04",
-      "well_name": "South demonstration well 4",
-      "group_id": "GROUP-SOUTH",
-      "latitude": 16,
-      "longitude": 30,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0238",
+      "well_ids": [
+        "33-053-04753-00-00",
+        "33-053-04754-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
     },
     {
-      "well_id": "ISOLATED-01",
-      "well_name": "Isolated demonstration well 1",
-      "group_id": "GROUP-ISOLATED",
-      "latitude": 16,
-      "longitude": 78,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0239",
+      "well_ids": [
+        "33-053-04763-00-00",
+        "33-053-04764-00-00",
+        "33-053-04765-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
     },
     {
-      "well_id": "ISOLATED-02",
-      "well_name": "Isolated demonstration well 2",
-      "group_id": "GROUP-ISOLATED",
-      "latitude": 16,
-      "longitude": 82,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0240",
+      "well_ids": [
+        "33-053-04766-00-00",
+        "33-053-04768-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
     },
     {
-      "well_id": "ISOLATED-03",
-      "well_name": "Isolated demonstration well 3",
-      "group_id": "GROUP-ISOLATED",
-      "latitude": 16,
-      "longitude": 86,
-      "operator": "Fictional operator",
-      "is_affected": false
+      "group_id": "GROUP-0241",
+      "well_ids": [
+        "33-053-04770-00-00",
+        "33-053-04771-00-00",
+        "33-053-04772-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0242",
+      "well_ids": [
+        "33-053-04779-00-00",
+        "33-053-04782-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0245",
+      "well_ids": [
+        "33-053-04788-00-00",
+        "33-053-04789-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0247",
+      "well_ids": [
+        "33-053-04800-00-00",
+        "33-053-04801-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0249",
+      "well_ids": [
+        "33-053-04805-00-00",
+        "33-053-04807-00-00",
+        "33-053-04808-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0250",
+      "well_ids": [
+        "33-053-04825-00-00",
+        "33-053-05258-00-00",
+        "33-053-08928-00-00",
+        "33-053-08968-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0251",
+      "well_ids": [
+        "33-053-04848-00-00",
+        "33-053-06742-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0252",
+      "well_ids": [
+        "33-053-04863-00-00",
+        "33-053-04864-00-00",
+        "33-053-04865-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0259",
+      "well_ids": [
+        "33-053-04938-00-00",
+        "33-053-04939-00-00",
+        "33-053-07274-00-00",
+        "33-053-07275-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0260",
+      "well_ids": [
+        "33-053-04940-00-00",
+        "33-053-04941-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0262",
+      "well_ids": [
+        "33-053-04965-00-00",
+        "33-053-04966-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0264",
+      "well_ids": [
+        "33-053-04977-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0266",
+      "well_ids": [
+        "33-053-04984-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0267",
+      "well_ids": [
+        "33-053-05009-00-00",
+        "33-053-05010-00-00",
+        "33-053-07141-00-00",
+        "33-053-07144-00-00",
+        "33-053-07146-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0268",
+      "well_ids": [
+        "33-053-05030-00-00",
+        "33-053-05031-00-00",
+        "33-053-06385-00-00",
+        "33-053-06386-00-00",
+        "33-053-06387-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0269",
+      "well_ids": [
+        "33-053-05045-00-00",
+        "33-053-05046-00-00",
+        "33-053-05047-00-00",
+        "33-053-06515-00-00",
+        "33-053-06516-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0270",
+      "well_ids": [
+        "33-053-05050-00-00",
+        "33-053-05051-00-00",
+        "33-053-05052-00-00",
+        "33-053-05053-00-00",
+        "33-053-08363-00-00",
+        "33-053-08364-00-00",
+        "33-053-08365-00-00",
+        "33-053-08366-00-00",
+        "33-053-08367-00-00"
+      ],
+      "well_count": 9,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0271",
+      "well_ids": [
+        "33-053-05086-00-00",
+        "33-053-05087-00-00",
+        "33-053-05156-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0272",
+      "well_ids": [
+        "33-053-05096-00-00",
+        "33-053-05097-00-00",
+        "33-053-05248-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0273",
+      "well_ids": [
+        "33-053-05112-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0274",
+      "well_ids": [
+        "33-053-05113-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0275",
+      "well_ids": [
+        "33-053-05114-00-00",
+        "33-053-05115-00-00",
+        "33-053-05116-00-00",
+        "33-053-05117-00-00",
+        "33-053-05250-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0276",
+      "well_ids": [
+        "33-053-05126-00-00",
+        "33-053-05128-00-00",
+        "33-053-05129-00-00",
+        "33-053-05130-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0277",
+      "well_ids": [
+        "33-053-05139-00-00",
+        "33-053-05140-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0281",
+      "well_ids": [
+        "33-053-05216-00-00",
+        "33-053-05256-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0282",
+      "well_ids": [
+        "33-053-05220-00-00",
+        "33-053-05221-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0285",
+      "well_ids": [
+        "33-053-05240-00-00",
+        "33-053-05241-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0287",
+      "well_ids": [
+        "33-053-05285-00-00",
+        "33-053-06648-00-00",
+        "33-053-06665-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0289",
+      "well_ids": [
+        "33-053-05297-00-00",
+        "33-053-05298-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0298",
+      "well_ids": [
+        "33-053-05443-00-00",
+        "33-053-06750-00-00",
+        "33-053-06751-00-00",
+        "33-053-06752-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0299",
+      "well_ids": [
+        "33-053-05450-00-00",
+        "33-053-05899-00-00",
+        "33-053-05900-00-00",
+        "33-053-05901-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0300",
+      "well_ids": [
+        "33-053-05467-00-00",
+        "33-053-05710-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0305",
+      "well_ids": [
+        "33-053-05523-00-00",
+        "33-053-05524-00-00",
+        "33-053-05525-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0313",
+      "well_ids": [
+        "33-053-05755-00-00",
+        "33-053-05756-00-00",
+        "33-053-05757-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0315",
+      "well_ids": [
+        "33-053-05786-00-00",
+        "33-053-05787-00-00",
+        "33-053-05788-00-00",
+        "33-053-05789-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0316",
+      "well_ids": [
+        "33-053-05811-00-00",
+        "33-053-05812-00-00",
+        "33-053-06017-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0317",
+      "well_ids": [
+        "33-053-05825-00-00",
+        "33-053-07911-00-00",
+        "33-053-07912-00-00",
+        "33-053-07913-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0325",
+      "well_ids": [
+        "33-053-05945-00-00",
+        "33-053-05946-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0337",
+      "well_ids": [
+        "33-053-06204-00-00",
+        "33-053-06205-00-00",
+        "33-053-06206-00-00",
+        "33-053-06207-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0339",
+      "well_ids": [
+        "33-053-06233-00-00",
+        "33-053-06234-00-00",
+        "33-053-06235-00-00",
+        "33-053-06237-00-00",
+        "33-053-06238-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0341",
+      "well_ids": [
+        "33-053-06248-00-00",
+        "33-053-06249-00-00",
+        "33-053-06250-00-00",
+        "33-053-06251-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0342",
+      "well_ids": [
+        "33-053-06252-00-00",
+        "33-053-06253-00-00",
+        "33-053-06254-00-00",
+        "33-053-06391-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0343",
+      "well_ids": [
+        "33-053-06268-00-00",
+        "33-053-06270-00-00",
+        "33-053-06271-00-00",
+        "33-053-06272-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0344",
+      "well_ids": [
+        "33-053-06293-00-00",
+        "33-053-06294-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0347",
+      "well_ids": [
+        "33-053-06388-00-00",
+        "33-053-06389-00-00",
+        "33-053-06390-00-00",
+        "33-053-06460-00-00",
+        "33-053-06464-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0351",
+      "well_ids": [
+        "33-053-06579-00-00",
+        "33-053-06580-00-00",
+        "33-053-06581-00-00",
+        "33-053-06582-00-00",
+        "33-053-07548-00-00",
+        "33-053-07549-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0352",
+      "well_ids": [
+        "33-053-06583-00-00",
+        "33-053-06584-00-00",
+        "33-053-06585-00-00",
+        "33-053-06586-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0354",
+      "well_ids": [
+        "33-053-06605-00-00",
+        "33-053-06606-00-00",
+        "33-053-06607-00-00",
+        "33-053-06608-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0355",
+      "well_ids": [
+        "33-053-06612-00-00",
+        "33-053-06704-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0356",
+      "well_ids": [
+        "33-053-06638-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0359",
+      "well_ids": [
+        "33-053-06692-00-00",
+        "33-053-06694-00-00",
+        "33-053-06695-00-00",
+        "33-053-06696-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0363",
+      "well_ids": [
+        "33-053-06729-00-00",
+        "33-053-06730-00-00",
+        "33-053-06731-00-00",
+        "33-053-06732-00-00",
+        "33-053-08382-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0364",
+      "well_ids": [
+        "33-053-06743-00-00",
+        "33-053-10177-00-00",
+        "33-053-10178-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0368",
+      "well_ids": [
+        "33-053-06842-00-00",
+        "33-053-06843-00-00",
+        "33-053-06844-00-00",
+        "33-053-06845-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0374",
+      "well_ids": [
+        "33-053-06884-00-00",
+        "33-053-07649-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0375",
+      "well_ids": [
+        "33-053-06889-00-00",
+        "33-053-06890-00-00",
+        "33-053-06891-00-00",
+        "33-053-06892-00-00",
+        "33-053-06893-00-00",
+        "33-053-06894-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0376",
+      "well_ids": [
+        "33-053-06895-00-00",
+        "33-053-06896-00-00",
+        "33-053-06897-00-00",
+        "33-053-06898-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0378",
+      "well_ids": [
+        "33-053-06973-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0381",
+      "well_ids": [
+        "33-053-06982-00-00",
+        "33-053-06983-00-00",
+        "33-053-06984-00-00",
+        "33-053-06986-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0388",
+      "well_ids": [
+        "33-053-07109-00-00",
+        "33-053-07112-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0389",
+      "well_ids": [
+        "33-053-07113-00-00",
+        "33-053-07114-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0390",
+      "well_ids": [
+        "33-053-07119-00-00",
+        "33-053-07120-00-00",
+        "33-053-07527-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0391",
+      "well_ids": [
+        "33-053-07123-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0401",
+      "well_ids": [
+        "33-053-07292-00-00",
+        "33-053-07293-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0406",
+      "well_ids": [
+        "33-053-07389-00-00",
+        "33-053-07391-00-00",
+        "33-053-07394-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0413",
+      "well_ids": [
+        "33-053-07528-00-00",
+        "33-053-07529-00-00",
+        "33-053-07530-00-00",
+        "33-053-07531-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0414",
+      "well_ids": [
+        "33-053-07574-00-00",
+        "33-053-07575-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0416",
+      "well_ids": [
+        "33-053-07651-00-00",
+        "33-053-07652-00-00",
+        "33-053-07653-00-00",
+        "33-053-07655-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0417",
+      "well_ids": [
+        "33-053-07669-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0421",
+      "well_ids": [
+        "33-053-07728-00-00",
+        "33-053-07729-00-00",
+        "33-053-07730-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0423",
+      "well_ids": [
+        "33-053-07741-00-00",
+        "33-053-07742-00-00",
+        "33-053-07744-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0424",
+      "well_ids": [
+        "33-053-07745-00-00",
+        "33-053-07746-00-00",
+        "33-053-07748-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0429",
+      "well_ids": [
+        "33-053-07811-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0430",
+      "well_ids": [
+        "33-053-07892-00-00",
+        "33-053-07894-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0433",
+      "well_ids": [
+        "33-053-07938-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0435",
+      "well_ids": [
+        "33-053-07972-00-00",
+        "33-053-07973-00-00",
+        "33-053-07974-00-00",
+        "33-053-07975-00-00",
+        "33-053-07981-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0436",
+      "well_ids": [
+        "33-053-07982-00-00",
+        "33-053-07983-00-00",
+        "33-053-07984-00-00",
+        "33-053-07985-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0442",
+      "well_ids": [
+        "33-053-08217-00-00",
+        "33-053-08218-00-00",
+        "33-053-08219-00-00",
+        "33-053-08220-00-00",
+        "33-053-08221-00-00",
+        "33-053-08222-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0443",
+      "well_ids": [
+        "33-053-08235-00-00",
+        "33-053-08236-00-00",
+        "33-053-08237-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0445",
+      "well_ids": [
+        "33-053-08271-00-00",
+        "33-053-08272-00-00",
+        "33-053-08273-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0446",
+      "well_ids": [
+        "33-053-08274-00-00",
+        "33-053-08278-00-00",
+        "33-053-08279-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0448",
+      "well_ids": [
+        "33-053-08426-00-00",
+        "33-053-08427-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0449",
+      "well_ids": [
+        "33-053-08428-00-00",
+        "33-053-08429-00-00",
+        "33-053-08430-00-00",
+        "33-053-08431-00-00",
+        "33-053-08432-00-00",
+        "33-053-08655-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0453",
+      "well_ids": [
+        "33-053-08477-00-00",
+        "33-053-08478-00-00",
+        "33-053-08479-00-00",
+        "33-053-08480-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0455",
+      "well_ids": [
+        "33-053-08551-00-00",
+        "33-053-08552-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0458",
+      "well_ids": [
+        "33-053-08598-00-00",
+        "33-053-08599-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0468",
+      "well_ids": [
+        "33-053-08768-00-00",
+        "33-053-08772-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0476",
+      "well_ids": [
+        "33-053-08876-00-00",
+        "33-053-08877-00-00",
+        "33-053-08878-00-00",
+        "33-053-08879-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0478",
+      "well_ids": [
+        "33-053-09075-00-00"
+      ],
+      "well_count": 1,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0481",
+      "well_ids": [
+        "33-053-09126-00-00",
+        "33-053-09127-00-00",
+        "33-053-09128-00-00",
+        "33-053-09129-00-00",
+        "33-053-09130-00-00",
+        "33-053-09131-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0492",
+      "well_ids": [
+        "33-053-09791-00-00",
+        "33-053-09792-00-00",
+        "33-053-09793-00-00",
+        "33-053-09794-00-00",
+        "33-053-09795-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0493",
+      "well_ids": [
+        "33-053-09835-00-00",
+        "33-053-09836-00-00",
+        "33-053-09837-00-00",
+        "33-053-09838-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0494",
+      "well_ids": [
+        "33-053-09886-00-00",
+        "33-053-09887-00-00",
+        "33-053-09888-00-00",
+        "33-053-09889-00-00",
+        "33-053-09890-00-00",
+        "33-053-09891-00-00"
+      ],
+      "well_count": 6,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0496",
+      "well_ids": [
+        "33-053-09960-00-00",
+        "33-053-09961-00-00",
+        "33-053-09962-00-00",
+        "33-053-09963-00-00",
+        "33-053-09964-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0500",
+      "well_ids": [
+        "33-053-10202-00-00",
+        "33-053-10206-00-00",
+        "33-053-10207-00-00",
+        "33-053-10208-00-00",
+        "33-053-10209-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0504",
+      "well_ids": [
+        "33-053-10280-00-00",
+        "33-053-10297-00-00",
+        "33-053-10298-00-00",
+        "33-053-10299-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0508",
+      "well_ids": [
+        "33-053-10314-00-00",
+        "33-053-10315-00-00"
+      ],
+      "well_count": 2,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0511",
+      "well_ids": [
+        "33-053-10346-00-00",
+        "33-053-10401-00-00",
+        "33-053-10402-00-00",
+        "33-053-10403-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "isolated"
+    },
+    {
+      "group_id": "GROUP-0512",
+      "well_ids": [
+        "33-053-10386-00-00",
+        "33-053-10417-00-00",
+        "33-053-10418-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-0514",
+      "well_ids": [
+        "33-053-10405-00-00",
+        "33-053-10406-00-00",
+        "33-053-10407-00-00"
+      ],
+      "well_count": 3,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-0515",
+      "well_ids": [
+        "33-053-10458-00-00",
+        "33-053-10459-00-00",
+        "33-053-10460-00-00",
+        "33-053-10461-00-00"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-0516",
+      "well_ids": [
+        "33-053-10505-00-00",
+        "33-053-10506-00-00",
+        "33-053-10507-00-00",
+        "33-053-10508-00-00",
+        "33-053-10585-00-00"
+      ],
+      "well_count": 5,
+      "connection_node_id": "isolated"
     }
   ]
 }
