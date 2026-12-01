@@ -1,0 +1,437 @@
+{
+  "junctions": [
+    {
+      "node_id": "north",
+      "latitude": 90,
+      "longitude": 20
+    },
+    {
+      "node_id": "west",
+      "latitude": 48,
+      "longitude": 10
+    },
+    {
+      "node_id": "south",
+      "latitude": 10,
+      "longitude": 24
+    },
+    {
+      "node_id": "isolated",
+      "latitude": 10,
+      "longitude": 84
+    },
+    {
+      "node_id": "split",
+      "latitude": 68,
+      "longitude": 48
+    },
+    {
+      "node_id": "merge",
+      "latitude": 48,
+      "longitude": 84
+    },
+    {
+      "node_id": "plant",
+      "latitude": 74,
+      "longitude": 119
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "NORTH",
+      "name": "North feeder",
+      "from_node_id": "north",
+      "to_node_id": "split",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            20,
+            90
+          ],
+          [
+            48,
+            68
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [],
+      "data_quality": "Fictional schematic"
+    },
+    {
+      "segment_id": "WEST",
+      "name": "West feeder",
+      "from_node_id": "west",
+      "to_node_id": "merge",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10,
+            48
+          ],
+          [
+            84,
+            48
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [],
+      "data_quality": "Fictional schematic"
+    },
+    {
+      "segment_id": "SOUTH",
+      "name": "South feeder",
+      "from_node_id": "south",
+      "to_node_id": "merge",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24,
+            10
+          ],
+          [
+            84,
+            48
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [],
+      "data_quality": "Fictional schematic"
+    },
+    {
+      "segment_id": "MAIN",
+      "name": "Main route",
+      "from_node_id": "split",
+      "to_node_id": "plant",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            48,
+            68
+          ],
+          [
+            119,
+            74
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [
+        "BOOST"
+      ],
+      "data_quality": "Fictional schematic"
+    },
+    {
+      "segment_id": "BYPASS",
+      "name": "Alternate route",
+      "from_node_id": "split",
+      "to_node_id": "merge",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            48,
+            68
+          ],
+          [
+            84,
+            48
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [],
+      "data_quality": "Fictional schematic"
+    },
+    {
+      "segment_id": "OUTLET",
+      "name": "Shared outlet",
+      "from_node_id": "merge",
+      "to_node_id": "plant",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            84,
+            48
+          ],
+          [
+            119,
+            74
+          ]
+        ]
+      },
+      "is_active": true,
+      "is_available": true,
+      "dependency_ids": [],
+      "data_quality": "Fictional schematic"
+    }
+  ],
+  "compressors": [
+    {
+      "compressor_id": "BOOST",
+      "compressor_name": "Demo booster",
+      "is_active": true,
+      "dependent_segment_ids": [
+        "MAIN"
+      ],
+      "latitude": 71,
+      "longitude": 84
+    }
+  ],
+  "plants": [
+    {
+      "plant_id": "PLANT",
+      "plant_name": "Demo processing plant",
+      "node_id": "plant",
+      "is_active": true
+    }
+  ],
+  "well_groups": [
+    {
+      "group_id": "GROUP-NORTH",
+      "name": "North group",
+      "well_ids": [
+        "NORTH-01",
+        "NORTH-02",
+        "NORTH-03",
+        "NORTH-04",
+        "NORTH-05",
+        "NORTH-06",
+        "NORTH-07",
+        "NORTH-08"
+      ],
+      "well_count": 8,
+      "connection_node_id": "north"
+    },
+    {
+      "group_id": "GROUP-WEST",
+      "name": "West group",
+      "well_ids": [
+        "WEST-01",
+        "WEST-02",
+        "WEST-03",
+        "WEST-04",
+        "WEST-05"
+      ],
+      "well_count": 5,
+      "connection_node_id": "west"
+    },
+    {
+      "group_id": "GROUP-SOUTH",
+      "name": "South group",
+      "well_ids": [
+        "SOUTH-01",
+        "SOUTH-02",
+        "SOUTH-03",
+        "SOUTH-04"
+      ],
+      "well_count": 4,
+      "connection_node_id": "south"
+    },
+    {
+      "group_id": "GROUP-ISOLATED",
+      "name": "Isolated group",
+      "well_ids": [
+        "ISOLATED-01",
+        "ISOLATED-02",
+        "ISOLATED-03"
+      ],
+      "well_count": 3,
+      "connection_node_id": "isolated"
+    }
+  ],
+  "wells": [
+    {
+      "well_id": "NORTH-01",
+      "well_name": "North demonstration well 1",
+      "group_id": "GROUP-NORTH",
+      "latitude": 96,
+      "longitude": 14,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-02",
+      "well_name": "North demonstration well 2",
+      "group_id": "GROUP-NORTH",
+      "latitude": 96,
+      "longitude": 18,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-03",
+      "well_name": "North demonstration well 3",
+      "group_id": "GROUP-NORTH",
+      "latitude": 96,
+      "longitude": 22,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-04",
+      "well_name": "North demonstration well 4",
+      "group_id": "GROUP-NORTH",
+      "latitude": 96,
+      "longitude": 26,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-05",
+      "well_name": "North demonstration well 5",
+      "group_id": "GROUP-NORTH",
+      "latitude": 100,
+      "longitude": 14,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-06",
+      "well_name": "North demonstration well 6",
+      "group_id": "GROUP-NORTH",
+      "latitude": 100,
+      "longitude": 18,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-07",
+      "well_name": "North demonstration well 7",
+      "group_id": "GROUP-NORTH",
+      "latitude": 100,
+      "longitude": 22,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "NORTH-08",
+      "well_name": "North demonstration well 8",
+      "group_id": "GROUP-NORTH",
+      "latitude": 100,
+      "longitude": 26,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "WEST-01",
+      "well_name": "West demonstration well 1",
+      "group_id": "GROUP-WEST",
+      "latitude": 54,
+      "longitude": 4,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "WEST-02",
+      "well_name": "West demonstration well 2",
+      "group_id": "GROUP-WEST",
+      "latitude": 54,
+      "longitude": 8,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "WEST-03",
+      "well_name": "West demonstration well 3",
+      "group_id": "GROUP-WEST",
+      "latitude": 54,
+      "longitude": 12,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "WEST-04",
+      "well_name": "West demonstration well 4",
+      "group_id": "GROUP-WEST",
+      "latitude": 54,
+      "longitude": 16,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "WEST-05",
+      "well_name": "West demonstration well 5",
+      "group_id": "GROUP-WEST",
+      "latitude": 58,
+      "longitude": 4,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "SOUTH-01",
+      "well_name": "South demonstration well 1",
+      "group_id": "GROUP-SOUTH",
+      "latitude": 16,
+      "longitude": 18,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "SOUTH-02",
+      "well_name": "South demonstration well 2",
+      "group_id": "GROUP-SOUTH",
+      "latitude": 16,
+      "longitude": 22,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "SOUTH-03",
+      "well_name": "South demonstration well 3",
+      "group_id": "GROUP-SOUTH",
+      "latitude": 16,
+      "longitude": 26,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "SOUTH-04",
+      "well_name": "South demonstration well 4",
+      "group_id": "GROUP-SOUTH",
+      "latitude": 16,
+      "longitude": 30,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "ISOLATED-01",
+      "well_name": "Isolated demonstration well 1",
+      "group_id": "GROUP-ISOLATED",
+      "latitude": 16,
+      "longitude": 78,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "ISOLATED-02",
+      "well_name": "Isolated demonstration well 2",
+      "group_id": "GROUP-ISOLATED",
+      "latitude": 16,
+      "longitude": 82,
+      "operator": "Fictional operator",
+      "is_affected": false
+    },
+    {
+      "well_id": "ISOLATED-03",
+      "well_name": "Isolated demonstration well 3",
+      "group_id": "GROUP-ISOLATED",
+      "latitude": 16,
+      "longitude": 86,
+      "operator": "Fictional operator",
+      "is_affected": false
+    }
+  ]
+}

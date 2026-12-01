@@ -1,0 +1,126 @@
+{
+  "type": "FeatureCollection",
+  "name": "oneok_historical_candidate_gap_closures",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Candidate gap 001",
+        "distance_m": 292.6,
+        "endpoint_deflections_deg": "0.1, 0.1",
+        "classification": "Illustrative visual gap proposal, not a verified connection",
+        "verified": false,
+        "description": "Historical raster endpoints within 300 m and roughly aligned. Review visually; does not establish real pipeline connectivity.",
+        "_umap_options": {
+          "color": "#d97706",
+          "weight": 2,
+          "dashArray": "5,7",
+          "opacity": 0.9
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -102.93155,
+            47.90444
+          ],
+          [
+            -102.92878,
+            47.90258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Candidate gap 002",
+        "distance_m": 291.2,
+        "endpoint_deflections_deg": "13.9, 26.4",
+        "classification": "Illustrative visual gap proposal, not a verified connection",
+        "verified": false,
+        "description": "Historical raster endpoints within 300 m and roughly aligned. Review visually; does not establish real pipeline connectivity.",
+        "_umap_options": {
+          "color": "#d97706",
+          "weight": 2,
+          "dashArray": "5,7",
+          "opacity": 0.9
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -103.70567,
+            47.93596
+          ],
+          [
+            -103.70291,
+            47.93411
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Candidate gap 003",
+        "distance_m": 291.5,
+        "endpoint_deflections_deg": "0.1, 26.8",
+        "classification": "Illustrative visual gap proposal, not a verified connection",
+        "verified": false,
+        "description": "Historical raster endpoints within 300 m and roughly aligned. Review visually; does not establish real pipeline connectivity.",
+        "_umap_options": {
+          "color": "#d97706",
+          "weight": 2,
+          "dashArray": "5,7",
+          "opacity": 0.9
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -102.87303,
+            47.75774
+          ],
+          [
+            -102.87577,
+            47.75588
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Candidate gap 004",
+        "distance_m": 291.3,
+        "endpoint_deflections_deg": "29.3, 18.7",
+        "classification": "Illustrative visual gap proposal, not a verified connection",
+        "verified": false,
+        "description": "Historical raster endpoints within 300 m and roughly aligned. Review visually; does not establish real pipeline connectivity.",
+        "_umap_options": {
+          "color": "#d97706",
+          "weight": 2,
+          "dashArray": "5,7",
+          "opacity": 0.9
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -102.88386,
+            47.71874
+          ],
+          [
+            -102.88661,
+            47.71689
+          ]
+        ]
+      }
+    }
+  ]
+}

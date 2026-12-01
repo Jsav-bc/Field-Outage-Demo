@@ -1,0 +1,133 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.99012,
+          47.88845
+        ]
+      },
+      "properties": {
+        "name": "Demicks Lake Gas Plant",
+        "operator": "ONEOK",
+        "facility_type": "Gas processing complex",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.88845,
+        "longitude": -102.99012,
+        "source": "OpenStreetMap facility centroid via Mapcarta; ONEOK operator confirmed by ND DEQ renewal application",
+        "source_url": "https://mapcarta.com/W1257812126",
+        "location_quality": "Approximate mapped facility location; one representative point per complex, not individual plant unit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#15803d",
+          "iconClass": "Circle"
+        },
+        "plant_units": "Demicks Lake I, II, III",
+        "reported_plant_count": 3,
+        "inventory_note": "Plant units from previously identified regional plant inventory; current unit-level operations not assessed.",
+        "description": "ONEOK gas processing complex. Reported units: Demicks Lake I, II, III. Representative location only; connections not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.18163,
+          47.85146
+        ]
+      },
+      "properties": {
+        "name": "Garden Creek Gas Plant",
+        "operator": "ONEOK",
+        "facility_type": "Gas processing complex",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.85146,
+        "longitude": -103.18163,
+        "source": "OpenStreetMap facility centroid via Mapcarta; facility confirmed by ND DEQ incident record",
+        "source_url": "https://mapcarta.com/W686928889",
+        "location_quality": "Approximate mapped facility location; one representative point per complex, not individual plant unit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#15803d",
+          "iconClass": "Circle"
+        },
+        "plant_units": "Garden Creek I, II, III",
+        "reported_plant_count": 3,
+        "inventory_note": "Plant units from previously identified regional plant inventory; current unit-level operations not assessed.",
+        "description": "ONEOK gas processing complex. Reported units: Garden Creek I, II, III. Representative location only; connections not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.0005,
+          47.59043
+        ]
+      },
+      "properties": {
+        "name": "Grasslands Gas Plant",
+        "operator": "ONEOK",
+        "facility_type": "Gas processing complex",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.59043,
+        "longitude": -104.0005,
+        "source": "EPA GHGRP 2023 facility report, ID 1007367; county confirmed by ND DEQ",
+        "source_url": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1007367",
+        "location_quality": "Public reported facility coordinates; one representative point per complex, not individual plant unit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#15803d",
+          "iconClass": "Circle"
+        },
+        "plant_units": "Grasslands",
+        "reported_plant_count": 1,
+        "inventory_note": "Plant units from previously identified regional plant inventory; current unit-level operations not assessed.",
+        "description": "ONEOK gas processing complex. Reported units: Grasslands. Representative location only; connections not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.5406,
+          47.7703
+        ]
+      },
+      "properties": {
+        "name": "Lonesome Creek Gas Plant",
+        "operator": "ONEOK",
+        "facility_type": "Gas processing complex",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.7703,
+        "longitude": -103.5406,
+        "source": "EPA TRI-derived coordinates via PlainEnviro; county and operator confirmed by ND PSC",
+        "source_url": "https://plainenviro.com/facilities/north-dakota/lonesome-creek-gas-plant-c24791",
+        "location_quality": "Approximate reported facility location; one representative point per complex, not individual plant unit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#15803d",
+          "iconClass": "Circle"
+        },
+        "plant_units": "Lonesome Creek",
+        "reported_plant_count": 1,
+        "inventory_note": "Plant units from previously identified regional plant inventory; current unit-level operations not assessed.",
+        "description": "ONEOK gas processing complex. Reported units: Lonesome Creek. Representative location only; connections not verified."
+      }
+    }
+  ]
+}

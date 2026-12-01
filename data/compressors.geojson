@@ -1,0 +1,179 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.671,
+          47.934
+        ]
+      },
+      "properties": {
+        "name": "Alexander Compressor Station",
+        "operator": "ONEOK",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.934,
+        "longitude": -103.671,
+        "source": "ND DEQ draft air quality analysis",
+        "source_url": "https://deq.nd.gov/aq/Notices/Alexander/ACP18264v10AQEA.pdf",
+        "location_quality": "Coordinates rounded as published",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Coordinates rounded as published. Connectivity and current operating status not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.661667,
+          48.002889
+        ]
+      },
+      "properties": {
+        "name": "Antelope Compressor Station",
+        "operator": "ONEOK",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 48.002889,
+        "longitude": -102.661667,
+        "source": "ND DEQ operating permit record / 2026 draft modification",
+        "source_url": "https://deq.nd.gov/aq/Notices/ONEOKAntelope/AOP28518v1_1.pdf",
+        "location_quality": "Permit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Permit coordinates. Connectivity and current operating status not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.73,
+          47.79
+        ]
+      },
+      "properties": {
+        "name": "Cooperstown Compressor Station",
+        "operator": "ONEOK",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.79,
+        "longitude": -103.73,
+        "source": "ND DEQ draft permit to construct",
+        "source_url": "https://deq.nd.gov/aq/Notices/ONEOKRockies/DraftACP18331v1_0.pdf",
+        "location_quality": "Approximate: source provides two decimal places",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Approximate: source provides two decimal places. Connectivity and current operating status not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.00508,
+          47.90347
+        ]
+      },
+      "properties": {
+        "name": "Demicks Lake Compressor Station",
+        "operator": "ONEOK",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 47.90347,
+        "longitude": -103.00508,
+        "source": "OpenStreetMap facility centroid via Mapcarta; operator and site identified in public facility records",
+        "source_url": "https://mapcarta.com/W169167709",
+        "location_quality": "Approximate mapped facility location",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Approximate mapped facility location. Connectivity and current operating status not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.72525,
+          48.02475
+        ]
+      },
+      "properties": {
+        "name": "Elm Tree Compressor Station",
+        "operator": "ONEOK Rockies Midstream, L.L.C.",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 48.02475,
+        "longitude": -102.72525,
+        "source": "OpenStreetMap facility mapped location via Mapcarta; operator reported by OpenStreetMap",
+        "source_url": "https://mapcarta.com/W633986588",
+        "location_quality": "Approximate mapped facility centroid; not independently confirmed in a permit",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Approximate mapped facility centroid; not independently confirmed in a permit. Connectivity and current operating status not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.170722,
+          48.082889
+        ]
+      },
+      "properties": {
+        "name": "Flatlands Compressor Station",
+        "operator": "ONEOK",
+        "facility_type": "Compressor station",
+        "county": "McKenzie",
+        "state": "North Dakota",
+        "latitude": 48.082889,
+        "longitude": -103.170722,
+        "source": "ND DEQ 2026 draft air quality analysis",
+        "source_url": "https://deq.nd.gov/aq/Notices/ONEOKRockiesMidstream/DRAFT_ACP18315v1_0AQEA.pdf",
+        "location_quality": "Permit coordinates",
+        "connection_status": "Not verified",
+        "operating_status": "Not assessed",
+        "_umap_options": {
+          "color": "#d97706",
+          "iconClass": "Circle"
+        },
+        "description": "ONEOK compressor station. Permit coordinates. Connectivity and current operating status not verified."
+      }
+    }
+  ]
+}

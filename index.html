@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midstream Outage Impact Simulator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header><div class="shell"><p class="context">Chord Energy · McKenzie County, North Dakota</p><h1>Midstream Outage Impact Simulator</h1></div></header>
+  <main class="shell">
+    <dl class="metrics" aria-live="polite">
+      <div><dt>Modeled wells</dt><dd id="modeled">—</dd></div>
+      <div><dt>Connected wells</dt><dd id="connected">—</dd></div>
+      <div class="impact"><dt>Newly affected</dt><dd id="affected">—</dd></div>
+      <div><dt>Baseline disconnected</dt><dd id="baseline">—</dd></div>
+      <div><dt>Unmodeled reference wells</dt><dd id="unmodeled">—</dd></div>
+    </dl>
+    <div class="workspace">
+      <section class="maps" aria-label="Network and reference maps">
+        <nav aria-label="Map view">
+          <button id="show-demo" aria-pressed="true">Fictional simulation</button>
+          <button id="show-reference" aria-pressed="false">Geographic reference</button>
+        </nav>
+        <div id="demo-map" class="map schematic" aria-label="Fictional network schematic"></div>
+        <div id="reference-map" class="map" aria-label="McKenzie County geographic reference" hidden></div>
+        <div id="legend" class="legend"></div>
+      </section>
+      <aside>
+        <section id="simulation-panel">
+          <h2>Outage controls</h2>
+          <label for="asset">Pipeline or compressor</label>
+          <select id="asset"><option value="">Choose an asset</option></select>
+          <div id="selected" aria-live="polite"><p>Select an asset on the map or from the list.</p></div>
+          <button id="toggle" disabled>Change operating state</button>
+          <button id="reset" class="secondary">Reset simulation</button>
+        </section>
+        <section id="reference-panel" hidden>
+          <h2>Reference layers</h2>
+          <div id="layers"></div>
+          <div id="reference-info" aria-live="polite"><p>Select a geographic feature to view its attributes and source.</p></div>
+        </section>
+      </aside>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <footer>Historical routes are approximate and gathering connections are illustrative. The fictional network demonstrates connectivity only. Simulated impacts are not forecasts of actual Chord Energy or ONEOK operations.</footer>
+  </main>
+</body>
+</html>
