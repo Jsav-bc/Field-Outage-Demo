@@ -69,6 +69,13 @@ export function createMap(network, { onAsset, onWell, onReference }) {
   const bounds = L.latLngBounds([]);
   let directionalAssets = [];
 
+  function bindAssetInteraction(layer, asset) {
+    // Double taps on an asset are state changes, while double taps on the basemap zoom.
+    tooltip(layer, asset.name)
+      .on('click', () => onAsset(asset))
+      .on('dblclick', L.DomEvent.stopPropagation);
+  }
+
   for (const asset of [...network.segments, ...network.tieIns]) {
     const isTie = asset.type === 'tie-in';
     const isAssumed = !isTie && asset.kind !== 'trace';
@@ -80,9 +87,8 @@ export function createMap(network, { onAsset, onWell, onReference }) {
       pane: 'scenarioHit', weight: 20, opacity: 0, bubblingMouseEvents: false
     }).addTo(overlays[overlay]);
     const layer = L.polyline(points, { pane: 'scenarioLines', bubblingMouseEvents: false }).addTo(overlays[overlay]);
-    const activate = () => onAsset(asset);
-    tooltip(hitTarget, asset.name).on('click', activate);
-    tooltip(layer, asset.name).on('click', activate);
+    bindAssetInteraction(hitTarget, asset);
+    bindAssetInteraction(layer, asset);
     assetLayers.set(asset.id, { layer, color, overlay, dashArray: isTie ? '3 5' : isAssumed ? '8 6' : null });
     for (const point of points) bounds.extend(point);
   }
@@ -91,7 +97,7 @@ export function createMap(network, { onAsset, onWell, onReference }) {
     const node = network.nodes.get(asset.node_id ?? asset.inlet_id);
     const color = colors[asset.type];
     const layer = marker(node.coordinates, asset, color).addTo(overlays.facilities);
-    tooltip(layer, asset.name).on('click', () => onAsset(asset));
+    bindAssetInteraction(layer, asset);
     assetLayers.set(asset.id, { layer, color, overlay: 'facilities' });
   }
 
