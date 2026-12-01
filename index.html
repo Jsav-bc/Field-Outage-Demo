@@ -12,42 +12,50 @@
 <body>
   <header><div class="shell"><p class="context">Chord Energy · McKenzie County, North Dakota</p><h1>Midstream Outage Impact Simulator</h1></div></header>
   <main class="shell">
-    <p class="scenario-note">Well locations come from public records. Outage routes and dependencies are hypothetical. Scenario results do not forecast Chord Energy or ONEOK operations.</p>
+    <p class="scenario-note">Well and facility locations come from public records. Scenario flow directions, connections, and dependencies are hypothetical. Results describe connectivity to an operating plant and do not forecast actual operations.</p>
+    <p id="error" role="alert" hidden></p>
     <dl class="metrics" aria-live="polite">
       <div><dt>Modeled wells</dt><dd id="modeled">—</dd></div>
       <div><dt>Connected wells</dt><dd id="connected">—</dd></div>
       <div class="impact"><dt>Newly affected</dt><dd id="affected">—</dd></div>
       <div><dt>Baseline disconnected</dt><dd id="baseline">—</dd></div>
-      <div><dt>Unmodeled reference wells</dt><dd id="unmodeled">—</dd></div>
+      <div><dt>Unmodeled wells</dt><dd id="unmodeled">—</dd></div>
     </dl>
     <div class="workspace">
-      <section class="maps" aria-label="Network and reference maps">
-        <nav aria-label="Map view">
-          <button id="show-demo" aria-pressed="true">Network schematic</button>
-          <button id="show-reference" aria-pressed="false">Well map</button>
-        </nav>
-        <div id="demo-map" class="map schematic" aria-label="Fictional network schematic"></div>
-        <div id="reference-map" class="map" aria-label="McKenzie County geographic reference" hidden></div>
-        <div id="legend" class="legend"></div>
+      <section class="maps" aria-label="Well and outage map">
+        <div id="network-map" class="map" aria-label="McKenzie County scenario and reference map"></div>
+        <div class="legend" aria-label="Map legend">
+          <span><i class="dot connected"></i>Connected well</span>
+          <span><i class="dot affected"></i>Affected well or offline asset</span>
+          <span><i class="dot baseline"></i>Baseline disconnected</span>
+          <span><i class="dot unmodeled"></i>Unmodeled well</span>
+          <span><i class="trace"></i>Scenario segment</span>
+          <span><i class="dashed assumed"></i>Assumed connection</span>
+          <span><i class="dashed tie"></i>Well tie-in</span>
+          <span><i class="square compressor"></i>Compressor</span>
+          <span><i class="square plant"></i>Processing facility</span>
+        </div>
       </section>
       <aside>
-        <section id="simulation-panel">
-          <h2>Outage controls</h2>
-          <label for="asset">Hypothetical pipeline or compressor</label>
+        <section aria-labelledby="asset-heading">
+          <div class="section-heading"><h2 id="asset-heading">Outage controls</h2><button id="reset" class="secondary">Reset</button></div>
+          <label for="asset">Scenario asset</label>
           <select id="asset"><option value="">Choose an asset</option></select>
-          <div id="selected" aria-live="polite"><p>Select an asset on the map or from the list.</p></div>
           <button id="toggle" disabled>Change operating state</button>
-          <button id="reset" class="secondary">Reset simulation</button>
+          <div id="selected" aria-live="polite"></div>
         </section>
-        <section id="reference-panel" hidden>
-          <h2>Reference layers</h2>
-          <div id="layers"></div>
-          <div id="reference-info" aria-live="polite"><p>Select a geographic feature to view its attributes and source.</p></div>
+        <section class="sidebar-section" aria-labelledby="compressor-heading">
+          <h2 id="compressor-heading">Compressors</h2>
+          <ul id="compressors" class="compressor-list"></ul>
         </section>
+        <details class="sidebar-section">
+          <summary>Map layers</summary>
+          <div id="scenario-layers"></div>
+          <h3>Historical and inventory</h3>
+          <div id="reference-layers"></div>
+        </details>
       </aside>
     </div>
-    <p id="error" role="alert" hidden></p>
-    <footer>Historical routes are approximate and gathering connections are illustrative. Reference infrastructure is shown for geographic context.</footer>
   </main>
 </body>
 </html>

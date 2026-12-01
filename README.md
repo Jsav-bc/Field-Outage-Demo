@@ -1,8 +1,8 @@
 # Chord Energy Midstream Outage Impact Simulator
 
-A static Leaflet proof of concept for McKenzie County, North Dakota. The simulation uses public records for real Chord wells, including well names, API numbers, operators, and coordinates. The scenario topology is hypothetical and uses its own schematic coordinates. The geographic map shows scenario results on the real wells and displays historical infrastructure for context.
+A static Leaflet proof of concept for McKenzie County, North Dakota. One map shows real well and facility locations, historical references, and a focused hypothetical scenario.
 
-The scenario uses the 556 unique well API numbers in the 204 groups documented in the supplied illustrative tie-ins. The scenario stores those memberships and their demo branch assignments. Groups were sorted by group ID and assigned in rotation to Branches A, B, C, and D. This assignment is arbitrary and does not use historical lines, compressor locations, or geographic distance. The other 925 wells remain unmodeled.
+The scenario models 15 real wells across eight of the 204 groups documented in the supplied tie-ins. The other 1,466 wells remain visible as unmodeled. The scenario uses selected pieces of the historical traces and two independently controlled compressors. Purple dashed lines identify assumed connections, including equipment connections and joins between traces. No new assumed link exceeds approximately 2 km. The supplied candidate gaps remain available as a reference layer.
 
 ## Run locally
 
@@ -10,12 +10,12 @@ From the repository root, run `python3 -m http.server 3000` and visit `http://lo
 
 ## Try an outage
 
-- At baseline, 399 of 556 modeled wells can reach the demo processing plant. The 157 wells on Branch D are disconnected at baseline.
-- Close **Branch B feeder** to affect 134 wells. Reset restores the baseline.
-- Disable **Demo booster** to make **Main route** unavailable while its operating state stays active. The alternate route keeps all 399 baseline-connected wells connected.
-- With the compressor disabled, close **Alternate route** to affect the 129 Branch A wells. Reset restores both assets.
+- At baseline, 14 of 15 modeled wells can reach an operating plant. One is disconnected at baseline.
+- Close the **GROUP-0158 well tie-in** or its first pipeline segment, **Segment 001**, to isolate its two wells. Reset before trying another scenario.
+- Take either plant offline. The two wells in **GROUP-0158** retain a path to the other plant. With both plants offline, all 14 previously connected wells become newly affected.
+- Select either compressor to see its suction and discharge connections. The switch stops flow through the compressor edge. Other routes remain available when their directed paths stay open.
 
-The engine traverses available segments in both directions, starting from all active processing plants. Reachability is a simplified connectivity test with no capacity, flow, pressure, or production-volume calculations.
+The engine checks directed reachability backwards from active processing destinations. Modeled gas moves downstream from well tie-ins through open segments and from compressor suction to discharge. A compressor can be upstream or downstream of a given segment. This evaluates connectivity without calculating pressures, flow rates, capacity, or production volumes.
 
 ## Deploy to GitHub Pages
 

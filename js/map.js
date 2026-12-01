@@ -1,135 +1,184 @@
-import { wellStatusLabels } from './well-inventory.js';
-
-export const colors = {
-  blue: '#2364a3', orange: '#c26613', green: '#21744d',
-  red: '#bd3435', gray: '#657581', teal: '#127180'
+const colors = {
+  connected: '#2466aa',
+  affected: '#b6293e',
+  baseline: '#526375',
+  unmodeled: '#919ca8',
+  trace: '#087e73',
+  assumed: '#7f438c',
+  tie: '#a5510f',
+  compressor: '#d47b1a',
+  plant: '#258357',
+  closed: '#b6293e',
+  highlight: '#152738'
 };
-
-const wellColors = {
-  connected: colors.blue, affected: colors.red, baseline: colors.gray, unmodeled: colors.gray
-};
-
-function square(latlng, color, title) {
-  return L.marker(latlng, {
-    alt: title ?? 'Facility',
-    icon: L.divIcon({
-      className: 'facility', iconSize: [22, 22],
-      html: '',
-    })
-  }).on('add', event => event.target.getElement().style.setProperty('--asset-color', color));
-}
-
-export function createDemoMap(simulation, select) {
-  const map = L.map('demo-map', { crs: L.CRS.Simple, zoomSnap: 0.25, maxZoom: 5 });
-  const bounds = [[-4, -8], [111, 138]];
-  const segmentLayers = new Map();
-  const compressorLayers = new Map();
-  const branches = new Map();
-  const branchLayers = new Map();
-  const nodes = new Map(simulation.junctions.map(node => [node.node_id, node]));
-  const location = asset => [asset.latitude, asset.longitude];
-
-  function tooltip(layer, name) {
-    return layer.bindTooltip(document.createTextNode(name).textContent);
-  }
-
-  for (const segment of simulation.segments) {
-    const line = L.polyline(segment.geometry.coordinates.map(([x, y]) => [y, x]), {
-      weight: 7
-    }).addTo(map);
-    tooltip(line, segment.name).on('click', () => select(segment.segment_id));
-    segmentLayers.set(segment.segment_id, line);
-  }
-  for (const group of simulation.groups) {
-    const id = group.connection_node_id;
-    const branch = branches.get(id) ?? { firstGroup: group, wellCount: 0 };
-    branch.wellCount += group.well_count;
-    branches.set(id, branch);
-  }
-  for (const [id, { firstGroup, wellCount }] of branches) {
-    const node = nodes.get(id);
-    const marker = L.circleMarker(location(node), { radius: 7, weight: 2, color: '#fff', fillOpacity: 1 }).addTo(map);
-    marker.bindTooltip(() => {
-      const label = document.createElement('span');
-      label.textContent = `${node.label} · ${wellCount} wells · ${wellStatusLabels[firstGroup.status]}`;
-      return label;
-    });
-    branchLayers.set(id, marker);
-  }
-  for (const plant of simulation.plants) {
-    tooltip(square(location(nodes.get(plant.node_id)), colors.green, plant.plant_name).addTo(map), plant.plant_name);
-  }
-  for (const compressor of simulation.compressors) {
-    const marker = square(location(compressor), colors.orange, compressor.compressor_name).addTo(map);
-    tooltip(marker, compressor.compressor_name).on('click', () => select(compressor.compressor_id));
-    compressorLayers.set(compressor.compressor_id, marker);
-  }
-
-  return {
-    show() { map.invalidateSize().fitBounds(bounds, { padding: [15, 15] }); },
-    update(selected) {
-      for (const segment of simulation.segments) {
-        segmentLayers.get(segment.segment_id).setStyle({
-          color: segment.is_available ? colors.teal : colors.red,
-          dashArray: segment.is_available ? null : '7 6',
-          weight: segment.segment_id === selected ? 10 : 7
-        });
-      }
-      for (const compressor of simulation.compressors) {
-        const marker = compressorLayers.get(compressor.compressor_id).getElement();
-        marker.style.setProperty('--asset-color', compressor.is_active ? colors.orange : colors.red);
-        marker.style.outline = compressor.compressor_id === selected ? '2px solid #142c37' : '';
-      }
-      for (const [id, { firstGroup }] of branches) {
-        branchLayers.get(id).setStyle({ fillColor: wellColors[firstGroup.status] });
-      }
-    }
-  };
-}
 
 export const referenceLayers = [
-  { file: 'wells', label: 'Chord wells', count: 1481, color: colors.blue, kind: 'dot', source: 'North Dakota Oil and Gas Division well shapefile' },
-  { file: 'well_groups', label: 'Grouped wells', count: 521, color: colors.gray, kind: 'dot', source: 'Illustrative 100 m well grouping' },
-  { file: 'historical_lines', label: 'Historical linework', count: 691, color: colors.blue, kind: 'line', source: 'Digitized from historical ONEOK infrastructure mapping' },
-  { file: 'illustrative_tie_ins', label: 'Illustrative tie-ins', count: 204, color: colors.orange, kind: 'dashed', source: 'Illustrative proximity analysis with 100 m well grouping and a 300 m tie-in limit' },
-  { file: 'candidate_gaps', label: 'Candidate gap closures', count: 4, color: colors.gray, kind: 'dashed', source: 'Candidate joins in historical mapping' },
-  { file: 'compressors', label: 'Compressor stations', count: 6, color: colors.orange, kind: 'square', source: 'Public records and historical ONEOK mapping' },
-  { file: 'processing_plants', label: 'Processing complexes', count: 4, color: colors.green, kind: 'square', source: 'Public records' }
+  { file: 'well_groups', label: 'Grouped wells', color: '#526375', source: 'Supplied proximity grouping' },
+  { file: 'historical_lines', label: 'Historical linework', color: '#4c79a3', source: 'Digitized historical ONEOK mapping' },
+  { file: 'illustrative_tie_ins', label: 'Illustrative tie-in inventory', color: '#b76438', dashed: true, source: 'Supplied proximity groups and tie-ins' },
+  { file: 'candidate_gaps', label: 'Candidate gap closures', color: '#657581', dashed: true, source: 'Supplied candidate joins' },
+  { file: 'compressors', label: 'Compressor inventory', color: '#a7652d', source: 'Public records and historical mapping' },
+  { file: 'processing_plants', label: 'Processing facility inventory', color: '#557a65', source: 'Public records' }
 ];
 
-export function createReferenceMap() {
-  const map = L.map('reference-map').setView([47.75, -103.4], 9);
-  const wellMarkers = new Map();
-  map.createPane('wellPoints').style.zIndex = '450';
+const location = ([longitude, latitude]) => [latitude, longitude];
+
+function marker(point, asset, color) {
+  return L.marker(location(point), {
+    alt: asset.name,
+    title: asset.name,
+    icon: L.divIcon({
+      className: `facility ${asset.type}`, iconSize: [20, 20],
+      html: ''
+    }),
+    pane: 'scenarioFacilities'
+  }).on('add', event => {
+    event.target.getElement().style.setProperty('--asset-color', color);
+  });
+}
+
+function tooltip(layer, name) {
+  const label = document.createElement('span');
+  label.textContent = name;
+  return layer.bindTooltip(label);
+}
+
+export function createMap(network, { onAsset, onWell, onReference }) {
+  const map = L.map('network-map', { scrollWheelZoom: false }).setView([47.75, -103.4], 9);
+  for (const [name, zIndex] of Object.entries({
+    referenceLines: 390, scenarioLines: 415, wells: 435, direction: 440, scenarioFacilities: 560
+  })) map.createPane(name).style.zIndex = zIndex;
+
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
-  return {
-    show() { map.invalidateSize(); },
-    updateWells(statusFor) {
-      for (const [id, marker] of wellMarkers) {
-        marker.setStyle({ fillColor: wellColors[statusFor(id)] });
+  const overlays = {
+    routes: L.layerGroup().addTo(map),
+    ties: L.layerGroup().addTo(map),
+    assumed: L.layerGroup().addTo(map),
+    facilities: L.layerGroup().addTo(map),
+    wellPoints: L.layerGroup().addTo(map)
+  };
+  const arrows = L.layerGroup().addTo(map);
+  const assetLayers = new Map();
+  const wellLayers = new Map();
+  const bounds = L.latLngBounds([]);
+  let directionalAssets = [];
+
+  for (const asset of [...network.segments, ...network.tieIns]) {
+    const isTie = asset.type === 'tie-in';
+    const isAssumed = !isTie && asset.kind !== 'trace';
+    const overlay = isTie ? 'ties' : isAssumed ? 'assumed' : 'routes';
+    const color = isTie ? colors.tie : isAssumed ? colors.assumed : colors.trace;
+    const points = asset.coordinates.map(location);
+    const layer = L.polyline(points, { pane: 'scenarioLines', bubblingMouseEvents: false }).addTo(overlays[overlay]);
+    tooltip(layer, asset.name).on('click', () => onAsset(asset));
+    assetLayers.set(asset.id, { layer, color, overlay, dashArray: isTie ? '3 5' : isAssumed ? '8 6' : null });
+    for (const point of points) bounds.extend(point);
+  }
+
+  for (const asset of [...network.compressors, ...network.plants]) {
+    const node = network.nodes.get(asset.node_id ?? asset.inlet_id);
+    const color = colors[asset.type];
+    const layer = marker(node.coordinates, asset, color).addTo(overlays.facilities);
+    tooltip(layer, asset.name).on('click', () => onAsset(asset));
+    assetLayers.set(asset.id, { layer, color, overlay: 'facilities' });
+  }
+
+  for (const well of network.wells.values()) {
+    const layer = L.circleMarker(location(well.coordinates), {
+      pane: 'wells', radius: well.tie ? 5 : 3, color: '#fff', weight: 1,
+      fillOpacity: well.tie ? 1 : .75, bubblingMouseEvents: false
+    }).addTo(overlays.wellPoints);
+    layer.on('click', () => onWell(well));
+    wellLayers.set(well.id, layer);
+  }
+  if (bounds.isValid()) map.fitBounds(bounds, { padding: [25, 25], maxZoom: 12 });
+
+  function drawDirection() {
+    arrows.clearLayers();
+    for (const asset of directionalAssets) {
+      const display = assetLayers.get(asset.id);
+      if (!asset.coordinates || !map.hasLayer(overlays[display.overlay])) continue;
+      const points = asset.coordinates.map(point => map.project(location(point)).subtract(map.getPixelOrigin()));
+      let start;
+      let end;
+      let longest = 0.25;
+      for (let i = 1; i < points.length; i++) {
+        const length = points[i].distanceTo(points[i - 1]);
+        if (length > longest) {
+          longest = length;
+          start = points[i - 1];
+          end = points[i];
+        }
       }
-    },
-    add(data, spec, select) {
-      const isWells = spec.file === 'wells';
+      if (!start) continue;
+      const unit = end.subtract(start).divideBy(longest);
+      const perpendicular = L.point(-unit.y, unit.x);
+      const tip = start.add(end).divideBy(2).add(unit.multiplyBy(4));
+      const base = tip.subtract(unit.multiplyBy(9));
+      const pointsOnMap = [base.add(perpendicular.multiplyBy(4)), tip, base.subtract(perpendicular.multiplyBy(4))]
+        .map(point => map.layerPointToLatLng(point));
+      L.polyline(pointsOnMap, { pane: 'direction', interactive: false, color: '#172c3a', weight: 2.5 })
+        .addTo(arrows);
+    }
+  }
+  map.on('zoomend', drawDirection);
+
+  return {
+    addReference(data, spec) {
       const layer = L.geoJSON(data, {
-        style: { color: spec.color, weight: 3, dashArray: spec.kind === 'dashed' ? '6 6' : null },
+        pane: 'referenceLines',
+        style: { color: spec.color, weight: 2, opacity: .56, dashArray: spec.dashed ? '4 5' : null },
         pointToLayer(feature, latlng) {
-          return spec.kind === 'square' ? square(latlng, spec.color, feature.properties?.name) :
-            L.circleMarker(latlng, {
-              pane: isWells ? 'wellPoints' : 'overlayPane', radius: 4, weight: 1,
-              color: '#fff', fillColor: spec.color, fillOpacity: 1
-            });
+          return L.circleMarker(latlng, {
+            pane: 'referenceLines', radius: 6, color: spec.color, weight: 2, fillOpacity: .25
+          });
         },
         onEachFeature(feature, featureLayer) {
-          if (isWells) wellMarkers.set(feature.properties.api_number, featureLayer);
-          featureLayer.on('click', () => select(feature.properties ?? {}));
+          featureLayer.on('click', () => onReference(feature.properties ?? {}, spec));
         }
-      }).addTo(map);
-      return visible => visible ? layer.addTo(map) : map.removeLayer(layer);
+      });
+      overlays[spec.file] = layer;
+    },
+    setVisible(key, visible) {
+      const layer = overlays[key];
+      if (visible) layer.addTo(map);
+      else map.removeLayer(layer);
+      drawDirection();
+    },
+    update(selected, related) {
+      const activeId = selected?.id;
+      const relatedIds = new Set(related.map(asset => asset.id));
+      for (const [id, display] of assetLayers) {
+        const asset = network.assets.get(id);
+        const highlighted = id === activeId;
+        const color = asset.active ? display.color : colors.closed;
+        if (asset.type === 'compressor' || asset.type === 'plant') {
+          const element = display.layer.getElement();
+          if (element) {
+            element.style.setProperty('--asset-color', color);
+            element.classList.toggle('selected', highlighted || relatedIds.has(id));
+          }
+        } else {
+          display.layer.setStyle({
+            color, weight: highlighted ? 7 : relatedIds.has(id) ? 5 : 3,
+            opacity: highlighted || relatedIds.has(id) ? 1 : .85,
+            dashArray: asset.active ? display.dashArray : '6 4'
+          });
+        }
+      }
+      for (const well of network.wells.values()) {
+        wellLayers.get(well.id).setStyle({
+          fillColor: colors[well.status],
+          color: well.id === activeId ? colors.highlight : '#fff',
+          weight: well.id === activeId ? 2.5 : 1
+        });
+      }
+      directionalAssets = [...new Set([selected, ...related])].filter(asset => asset && network.assets.has(asset.id));
+      drawDirection();
     }
   };
 }
